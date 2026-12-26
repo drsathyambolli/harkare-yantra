@@ -15,6 +15,7 @@ Open `index.html` in any modern browser. It is one file and needs no internet, s
 | Step through a form | ◀ ▶ or the arrow keys |
 | Play the whole prakriyā | **Run** or the space bar |
 | Go to the step where a sūtra fires | Press its bulb |
+| Derive any other word | **Any word**, then type it in Devanagari or IAST |
 | Switch between Devanagari and IAST | **IAST** button |
 
 The board is laid out as the Aṣṭādhyāyī itself, eight adhyāyas by four pādas. The current sūtra glows, applied sūtras stay dimly lit, sūtras still to come show a coloured ring, and sūtras not needed are grey. A blocked sūtra is crossed out, for example 6.1.102 in रामौ.
@@ -32,9 +33,24 @@ Nine forms, 95 steps and 51 sūtras.
 | रामम्, रामेण | paradigm | 13 |
 | भवति | paradigm | 17 |
 
-The derivations are encoded by hand. The app does not choose the rules itself. The sūtra sequences of Harkare’s three forms follow Chapter 5.3 of Bolli Sathyam’s thesis (Osmania University).
+These nine derivations are encoded by hand. The sūtra sequences of Harkare’s three forms follow Chapter 5.3 of Bolli Sathyam’s thesis (Osmania University).
 
 Where a suffix is introduced, the app gives its page in Harkare’s *Pratyayakośa* (Hyderabad, 1983). Only page numbers are given: the text of the dictionary is still in copyright and is not included.
+
+## Any word
+
+Under **Any word**, the app derives other Sanskrit words too. Type a finished word and choose one of the possible analyses, or build a form from a stem or root. These derivations are **not hand-made**. They come from [vidyut-prakriya](https://github.com/ambuda-org/vidyut), a Pāṇinian engine by Arun Prasad and the Ambuda project (MIT licence, see `engine/LICENSE-vidyut.txt`). Its texts come from ashtadhyayi.com. The engine runs inside the page, so this also works offline.
+
+This app adds the word search (`engine/src/lib.rs`), the reading of the engine's steps (`src/words.js`) and the bulbs.
+
+Limits:
+
+- The search tries every possible stem, and about 2,200 roots with one upasarga or none. It lists what grammar allows, not what the word means in a sentence. A stem marked “if a stem” is not checked against a dictionary.
+- Type one word at a time, without sandhi with its neighbours.
+- It does not analyse compounds, causative and other derived roots, two upasargas, or taddhita suffixes other than matup.
+- The engine may order rules differently from the nine hand-made forms, and omits some rules that they show. Check a result before citing it.
+
+To rebuild the engine, run `engine/build.sh` (Rust with the wasm32 target, wasm-bindgen-cli 0.2.99 and binaryen), then `python3 build.py`.
 
 ## Harkare’s machine in the sources
 
@@ -85,4 +101,4 @@ Bolli Sathyam. 2027. Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harka
 
 ## Licence
 
-Code and data: MIT, © 2026 Dr. Bolli Sathyam. The embedded fonts, Gentium Book Plus and Tiro Devanagari Sanskrit, are under the SIL Open Font License 1.1 (`src/fonts/`).
+Code and data: MIT, © 2026 Dr. Bolli Sathyam. The embedded fonts, Gentium Book Plus and Tiro Devanagari Sanskrit, are under the SIL Open Font License 1.1 (`src/fonts/`). The embedded engine, vidyut-prakriya, is MIT, © 2022 ambuda.org (`engine/LICENSE-vidyut.txt`).

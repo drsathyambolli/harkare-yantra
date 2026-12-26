@@ -22,4 +22,20 @@ t('IAST',()=>{ assert.equal(H.iast('ध्यायं ध्यायम्'),'
 t('Pratyayakośa references are a headword and a page of the 323-page book',()=>D.forEach(d=>d.steps.forEach(s=>{ if(s.k) assert(typeof s.k[0]==='string'&&Number.isInteger(s.k[1])&&s.k[1]>0&&s.k[1]<=323); })));
 t('a faulty derivation is refused',()=>{ assert.throws(()=>H.check({id:'x',form:'x',steps:[{s:'9.9.9',w:'a{prakrti}'}]},S)); assert.throws(()=>H.parseWord('राम')); });
 t('index.html is up to date and needs no network',()=>{ const h=rd('index.html'); assert(h.includes(rd('src/app.js'))&&h.includes(rd('src/engine.js'))); 
-  assert.deepEqual(JSON.parse(h.match(/id="derivations">(.*?)<\/script>/s)[1]),D); assert(!/<link|<img|src="?https?:|url\(["']?http|fetch\(/.test(h)); });
+  assert.deepEqual(JSON.parse(h.match(/id="derivations">(.*?)<\/script>/s)[1]),D); assert(!/<link|<img|src="?https?:|url\(["']?http|fetch\(/.test(h.replace(/<script type="text\/plain" id="glue">.*?<\/script>/s,''))); });
+
+// Any word: the engine that index.html carries
+const zlib=require('zlib'),W=require('../src/words.js'),D8=fs.readFileSync(path.join(R,'engine/data/dhatupatha.tsv'),'utf8');
+const eng=new Function(rd('engine/dist/engine.js')+';return wasm_bindgen')(); eng.initSync({module:zlib.gunzipSync(fs.readFileSync(path.join(R,'engine/dist/engine.wasm.gz')))});
+const V=eng.Vidyut.init(); V.loadDhatupatha(D8); const F=eng.Finder.init(D8), known=new Set(rd('engine/data/shabdapatha.tsv').split('\n').slice(1).map(l=>l.split('\t')[0]));
+const ev=l=>{ const r=V.evaluateLisp(l); return r.blocks.flatMap(b=>b.sections.flatMap(s=>s.kind==='table'?s.table.derivations.flat(2):s.derivations)); };
+const find=x=>{ const w=W.toSlp(x), sp=s=>s.split('\n').filter(Boolean); return W.group([...sp(F.nouns(w)),...['',...F.prefixes(w).split(' ').filter(Boolean)].flatMap(p=>sp(F.verbs(w,p,0,F.roots())))],known,w); };
+t('SLP1, Devanagari and IAST agree',()=>['रामेण','गच्छन्ति','संस्कृतम्','पितॄणाम्','ऐक्षत','अहःसु'].forEach(x=>{ assert.equal(W.toDeva(W.toSlp(x)),x); assert.equal(W.toSlp(H.iast(x)),W.toSlp(x)); }));
+t('the engine derives the nine forms',()=>{ const q={ramah:'(sup (:prAtipadika rAma) puM praTamA eka)',ramau:'(sup (:prAtipadika rAma) puM praTamA dvi)',ramaah:'(sup (:prAtipadika rAma) puM praTamA bahu)',ramam:'(sup (:prAtipadika rAma) puM dvitIyA eka)',ramena:'(sup (:prAtipadika rAma) puM tftIyA eka)',bhavati:'(tiN (:DAtu (BU BvAdi)) (la~w kartari praTama eka))',atitheya:'(sup (:tadDita (:prAtipadika atiTi) QaY) puM praTamA eka)',kutratya:'(sup (:tadDita (:tadDita (:prAtipadika kim) tral) tyap) puM praTamA eka)',dhyayam:'(kft (:DAtu (DyE BvAdi)) Ramul)'};
+  assert.equal(Object.keys(q).length,9); for(const id in q) assert.equal(W.norm(ev(q[id])[0].text),W.norm(W.toSlp(by(id).form.split(' ').pop())),id); });
+t('the word search puts the expected analysis first',()=>{ const say=g=>(g.stem||g.root.root.replace(/[\\^]/g,'')+(g.krt?'+'+g.krt:'')+(g.root.up?'<'+g.root.up:''))+' '+g.cells[0].cell;
+  const want={'रामेण':'rAma 3rd case singular','गच्छन्ति':'gamx~ 3rd person plural','विद्यया':'vidyA 3rd case singular','सीतायाः':'sItA 5th case singular','भगवान्':'Baga 1st case singular','दृष्ट्वा':'dfSi~r+ktvA ','आगच्छन्ति':'gamx~<AN 3rd person plural','राज्ञा':'rAjan 3rd case singular'};
+  for(const x in want) assert.equal(say(find(x)[0]),want[x],x); });
+t('every analysis that the search offers derives the word that was typed, and can be drawn',()=>['भवति','क्रियमाणम्','देवेषु','कर्तव्यम्'].forEach(x=>{ const w=W.norm(W.toSlp(x)); find(x).forEach(g=>g.cells.forEach(c=>{ const d=ev(c.lisp).find(y=>W.norm(y.text)===w); assert(d,c.lisp);
+  const s=W.steps(d,H.iast).steps; assert(s.length>3); s.forEach(y=>{ assert(y.slots.length&&y.g); y.slots.forEach(z=>assert(H.ROLES[z.role])); }); })); }));
+t('a word that is not Sanskrit script is refused',()=>{ assert.equal(W.toSlp('కమలం'),null); assert.equal(W.toSlp('xyz1'),null); });

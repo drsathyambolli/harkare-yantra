@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harkare-Yantra</title>
 <meta name="description" content="A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine, by Bolli Sathyam.">
-<!-- Built by build.py from src/ and data/. Edit those, not this file. Embedded fonts: Gentium Book Plus and Tiro Devanagari Sanskrit, both SIL Open Font License 1.1. -->
+<!-- Built by build.py from src/ and data/. Edit those, not this file. Embedded fonts: Gentium Book Plus and Tiro Devanagari Sanskrit, both SIL Open Font License 1.1. Embedded engine: vidyut-prakriya, Copyright (c) 2022 ambuda.org, MIT licence (engine/LICENSE-vidyut.txt). -->
 <style>__CSS__</style>
 </head>
 <body>
@@ -19,6 +19,26 @@
 <main>
  <section aria-labelledby="h-p">
   <h2 id="h-p">Prakriyā</h2>
+  <p id="mode"><button type="button" data-m="nine" aria-pressed="true">Nine forms</button><button type="button" data-m="any" aria-pressed="false">Any word</button></p>
+  <div id="any" hidden>
+   <form id="ask"><label for="word">A Sanskrit word, in Devanagari or IAST</label><div class="row"><input id="word" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="गच्छन्ति"><button id="find" type="submit">Find</button></div></form>
+   <p id="say" role="status"></p>
+   <div id="found"></div><button id="more" type="button" hidden></button>
+   <details id="parts"><summary>Build a form from its parts</summary>
+    <form id="make">
+     <label>Kind<select id="mk"><option value="noun">Noun</option><option value="verb">Verb</option><option value="krt">Kṛdanta</option></select></label>
+     <label class="noun">Stem<input id="ms" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="राम"></label>
+     <label class="verb krt">Root<input id="mr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="गम्"></label>
+     <label class="verb krt">Which root<select id="mw"></select></label>
+     <label class="verb krt">Upasarga<select id="mu"></select></label>
+     <label class="verb">Lakāra<select id="ml"></select></label><label class="verb">Prayoga<select id="mp"></select></label>
+     <label class="verb">Person<select id="mo"></select></label>
+     <label class="krt">Suffix<select id="mx"></select></label>
+     <label class="noun krt">Gender<select id="mg"></select></label><label class="noun krt">Case<select id="mc"></select></label>
+     <label>Number<select id="mn"></select></label>
+     <button type="submit">Derive</button>
+    </form></details>
+  </div>
   <div id="play">
    <select id="form" aria-label="Form to derive"></select>
    <div class="ctl"><button id="first" type="button" aria-label="First step">⏮&#xFE0E;</button><button id="prev" type="button" aria-label="Previous step">◀&#xFE0E;</button><button id="next" type="button" aria-label="Next step">▶&#xFE0E;</button><button id="run" type="button">Run</button><span id="count"></span></div>
@@ -32,7 +52,7 @@
  <section aria-labelledby="h-b">
   <h2 id="h-b">Sūtra board, in the order of the Aṣṭādhyāyī</h2>
   <table id="board"><thead><tr><th scope="col"><span aria-label="Adhyāya">a.</span></th><th scope="col">pāda 1</th><th scope="col">pāda 2</th><th scope="col">pāda 3</th><th scope="col">pāda 4</th></tr></thead><tbody></tbody></table>
-  <p class="key"><b>Bulbs.</b><i style="--c:var(--s)"></i>saṃjñā<i style="--c:var(--a)"></i>adhikāra or paribhāṣā<i style="--c:var(--v)"></i>vidhi<i style="--c:var(--n)"></i>niṣedha. A glowing bulb is the rule now applying, a tinted one has applied, a ring is still to come, and a crossed one is blocked.</p>
+  <p class="key"><b>Bulbs.</b><i style="--c:var(--s)"></i>saṃjñā<i style="--c:var(--a)"></i>adhikāra or paribhāṣā<i style="--c:var(--v)"></i>vidhi<i style="--c:var(--n)"></i>niṣedha<span id="ukey" hidden><i style="--c:var(--u)"></i>not classified</span>. A glowing bulb is the rule now applying, a tinted one has applied, a ring is still to come, and a crossed one is blocked.</p>
   <p class="key"><b>Word.</b><i class="q" style="--c:var(--prakrti)"></i>prakṛti<i class="q" style="--c:var(--vikarana)"></i>vikaraṇa<i class="q" style="--c:var(--pratyaya)"></i>pratyaya<i class="q" style="--c:var(--adesa)"></i>ādeśa or āgama. An it-marker is <s>struck through</s>.</p>
  </section>
 </main>
@@ -41,8 +61,13 @@
   <p>Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, built a machine to teach the <i>Aṣṭādhyāyī</i> with coloured bulbs. This is a simulation in the spirit of his design, not a copy of the original hardware.</p>
   <p>The front matter of the 2005 edition of <i>Prabhāvatīpradyumnam</i> has a photograph of Harkare with his machine, calls the scheme “Sanskrit Grammar Made Easy”, and lists these reports:</p>
   <ul><li><i>Bharat Vani</i>, Poona, 30 January 1965</li><li>Government of India News Reel No. 856, March 1965</li><li><i>Organiser</i>, Delhi, 19 May 1965</li><li><i>The Deccan Chronicle</i>, Hyderabad, 30 May 1965</li><li><i>The Hindu</i>, Madras, 29 August 1965</li><li><i>Veda Vani</i>, Banaras, vol. 19, no. 9, p. 7</li></ul></section>
- <section><h2>The derivations</h2>
-  <p>Three of the nine forms come from Harkare’s Sanskrit poem <i>Prabhāvatī-Pradyumnam</i>; the other six are paradigm forms of <i>rāma</i> and <i>bhū</i>. All are encoded by hand, and the app does not choose the rules itself. Where a suffix is introduced, its page in Harkare’s <i>Pratyayakośa</i> is given.</p></section>
+ <section><h2>The nine forms</h2>
+  <p>Three of the nine forms come from Harkare’s Sanskrit poem <i>Prabhāvatī-Pradyumnam</i>; the other six are paradigm forms of <i>rāma</i> and <i>bhū</i>. All nine are encoded by hand. Where a suffix is introduced, its page in Harkare’s <i>Pratyayakośa</i> is given.</p></section>
+ <section><h2>Any word</h2>
+  <p>These derivations are not hand-made. They come from <a href="https://github.com/ambuda-org/vidyut">vidyut-prakriya</a>, an open-source Pāṇinian engine by Arun Prasad and the Ambuda project (MIT licence), which runs here inside the page. Its texts of the sūtras, vārttikas and Dhātupāṭha come from ashtadhyayi.com. This app adds the word search and the bulbs.</p>
+  <p>The search declines every possible stem, and conjugates about 2,200 roots with one upasarga or none, until a form matches. It lists what grammar allows, not what the word means in a sentence, and a stem marked “if a stem” is not checked against a dictionary. Type one word, without sandhi with its neighbours.</p>
+  <p>The search does not cover compounds as compounds, causative and other derived roots, two upasargas, or taddhita suffixes other than matup. Such a word may still appear with its ready-made stem.</p>
+  <p>The engine may order the rules differently from the nine hand-made forms, and it leaves out some rules that they show, such as those that choose number and case. Check its result before you cite it.</p></section>
  <section><h2>Using the machine</h2>
   <p>Step with ◀&#xFE0E; ▶&#xFE0E; or the arrow keys, or press Run or the space bar. Press a lit bulb to go to the step where that sūtra fires.</p></section>
  <section><h2>Adding a form</h2>
@@ -54,12 +79,19 @@
   <p>Bolli Sathyam. 2025. <i>Prabhāvatī-Pradyumnam of Gunderao Harkare: A Study</i>. Ph.D. thesis, Osmania University, Hyderabad.</p></section>
  <section><h2>To cite</h2>
   <p>Bolli Sathyam. 2027. Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine. Demonstration, 9th International Sanskrit Computational Linguistics Symposium, Pune.</p>
+  <p>For a derivation made under “Any word”, cite vidyut-prakriya as well.</p>
   <p>Open source, MIT licence.</p></section>
 </div>
 </div>
 <script type="application/json" id="sutras">__SUTRAS__</script>
 <script type="application/json" id="derivations">__DERIVATIONS__</script>
 <script>__ENGINE__</script>
+<script>__WORDS__</script>
+<script type="text/plain" id="glue">__GLUE__</script>
+<script type="text/plain" id="worker">__WORKER__</script>
+<script type="text/plain" id="wasm">__WASM__</script>
+<script type="text/plain" id="texts">__TEXTS__</script>
 <script>__APP__</script>
+<script>__ANY__</script>
 </body>
 </html>
