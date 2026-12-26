@@ -76,7 +76,7 @@ function steps(der,iast){
     else if(terms.length>prev.length) terms.forEach(t=>{ if(t.wasChanged&&!prev.some(p=>p.text===t.text)) g.push(`${say(t.text)} is added.`); });
     else if(terms.length===prev.length) terms.forEach((t,i)=>{ if(t.text!==prev[i].text) g.push(t.text?`${say(prev[i].text)||'The empty place'} becomes ${say(t.text)}.`:`${say(prev[i].text)} is dropped.`); });
     else if(changed) g.push(`The form is now ${terms.map(t=>say(t.text)).join(' + ')}.`);
-    terms.forEach(t=>{ const a=(t.addedSamjnas||[]); if(!a.length) return; const it=a.filter(x=>/it$/.test(x)&&x.length<=5), o=a.filter(x=>!it.includes(x));
+    terms.forEach(t=>{ const a=(t.addedSamjnas||[]); if(!a.length) return; const it=a.filter(x=>/it$/.test(x)&&x.length<=5), o=a.filter(x=>!it.includes(x)&&(x!=='pada'||code==='1.4.17'));
       if(it.length) g.push(`${say(t.text)||'It'} is marked ${it.map(nm).join(', ')}.`); if(o.length&&prev.length&&keep) g.push(`${say(t.text)||'It'} is called ${o.map(nm).join(', ')}.`); });
     if(ash&&code==='1.4.14') g.splice(0,9,'What ends in a sup or tiṅ suffix is a pada.');
     if(ash&&code==='8.4.68') g.splice(0,9,'The word is complete.');
