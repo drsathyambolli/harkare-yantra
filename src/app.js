@@ -17,19 +17,26 @@ function menu(){
 }
 const bulbEls={};
 function board(){
-  const b=$('#board'); b.textContent='';
-  for(const id of ORDER){
-    const e=el('button'); e.type='button'; e.style.setProperty('--c',`var(--${S[id][1]})`);
-    e.title=`${id} ${H.iast(S[id][0])} (${TYPE[S[id][1]]}): ${S[id][2]}`;
-    const x=el('span','x'); x.append(el('b','',id),skt(el('span'),S[id][0]));
-    e.append(el('span','l slow'),x); e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}};
-    b.append(e); bulbEls[id]=e;
+  const b=$('#board tbody'); b.textContent='';
+  for(let a=1;a<=8;a++){
+    const tr=el('tr'), th=el('th','',a); th.scope='row'; tr.append(th);
+    for(let p=1;p<=4;p++){
+      const td=el('td'); td.dataset.p=`${a}.${p}`;
+      ORDER.filter(id=>id.startsWith(`${a}.${p}.`)).forEach(id=>{
+        const e=el('button'); e.type='button'; e.style.setProperty('--c',`var(--${S[id][1]})`);
+        e.title=`${id} ${H.iast(S[id][0])} (${TYPE[S[id][1]]}): ${S[id][2]}`; e.setAttribute('aria-label',id+' '+H.iast(S[id][0]));
+        e.append(el('span','l slow'),el('b','',id.split('.')[2]),skt(el('span','t'),S[id][0]));
+        e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}}; td.append(e); bulbEls[id]=e; });
+      tr.append(td);
+    }
+    b.append(tr);
   }
 }
+function state(w,into){ H.parseWord(w).forEach((slot,n)=>{ if(n) into.append(' + '); slot.parts.forEach(p=>into.append(skt(el(p.it?'s':'span'),p.t))); }); return into; }
 function log(){
   const l=$('#log'); l.textContent='';
   d.steps.forEach((s,k)=>{ if(k>i) return; const li=el('li',k===i?'now':''),b=el('button'); b.type='button';
-    b.append(el('i','',k+1+'.'),el('span','',s.s),skt(el('span'),S[s.s][0])); b.onclick=()=>{stop();go(k);}; if(k===i) b.setAttribute('aria-current','step'); li.append(b); l.append(li); });
+    b.append(el('i','',k+1),state(s.w,el('span','w')),el('span','',s.s)); b.onclick=()=>{stop();go(k);}; if(k===i) b.setAttribute('aria-current','step'); li.append(b); l.append(li); });
 }
 function go(k){
   i=Math.max(0,Math.min(k,d.steps.length-1)); const s=d.steps[i], info=S[s.s];
@@ -37,7 +44,7 @@ function go(k){
   H.parseWord(s.w).forEach((slot,n)=>{ if(n) st.append(el('span','plus','+'));
     const e=el('div','slot'); e.style.setProperty('--c',`var(--${slot.role})`); const b=el('b');
     slot.parts.forEach(p=>b.append(skt(el(p.it?'s':'span'),p.t)));
-    e.append(b,el('small','',H.ROLES[slot.role]+(slot.parts.some(p=>p.it)?' · it':''))); st.append(e); });
+    e.append(b,el('small','',H.ROLES[slot.role]+(slot.parts.some(p=>p.it)?', it':''))); st.append(e); });
   const r=$('#rule'); r.style.setProperty('--c',`var(--${info[1]})`); r.textContent='';
   const h=el('h3'); h.append(el('b','',s.s),skt(el('span'),info[0])); r.append(h,el('p','',s.g||''),el('p','en',`${TYPE[info[1]]}: ${info[2]}`));
   if(Array.isArray(s.k)){const k=el('p','en'); k.append(skt(el('span'),String(s.k[0])),` in Harkare’s Pratyayakośa: p. ${s.k[1]}`); r.append(k);}
@@ -56,13 +63,12 @@ $('#form').onchange=e=>{stop();d=D.find(x=>x.id===e.target.value);go(0);};
 $('#first').onclick=()=>{stop();go(0);}; $('#prev').onclick=()=>{stop();go(i-1);}; $('#next').onclick=()=>{stop();go(i+1);}; $('#run').onclick=run;
 $('#script').onclick=()=>{latin=!latin;document.body.classList.toggle('latin',latin);$('#script').textContent=latin?'देवनागरी':'IAST';menu();board();go(i);};
 $('#theme').onclick=()=>{const r=document.documentElement,k=r.dataset.theme==='dark';r.dataset.theme=k?'light':'dark';$('#theme').textContent=k?'Dark':'Light';};
-$('#about').onclick=()=>$('#dlg').showModal(); $('#close').onclick=()=>$('#dlg').close();
 $('#file').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const m=$('#msg');
   try{ let a=JSON.parse(await f.text()); a=Array.isArray(a)?a:[a]; if(!a.length) throw Error('The file has no derivations.'); a.forEach(x=>H.check(x,S));
     a.forEach(x=>{const y={...x,group:'Added'};const k=D.findIndex(z=>z.id===x.id&&z.group==='Added'); if(k>=0) D[k]=y; else {while(D.some(z=>z.id===y.id)) y.id+='-added'; D.push(y);} d=y;});
-    menu(); stop(); go(0); m.textContent=''; $('#dlg').close();
+    menu(); stop(); go(0); m.textContent=''; scrollTo({top:0});
   }catch(err){ m.textContent='Not loaded. '+err.message; } e.target.value=''; };
-document.addEventListener('keydown',e=>{ if($('#dlg').open||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select,input')) return;
+document.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select,input')) return;
   if(e.key==='ArrowRight'){stop();go(i+1);} else if(e.key==='ArrowLeft'){stop();go(i-1);} else if(e.key==='Home'){e.preventDefault();stop();go(0);} else if(e.key===' '&&!e.target.matches('button')){e.preventDefault();run();} });
 menu(); board(); go(0);
 })();

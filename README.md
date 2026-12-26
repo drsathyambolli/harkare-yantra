@@ -17,7 +17,7 @@ Open `index.html` in any modern browser. It is one file and needs no internet, s
 | Go to the step where a sūtra fires | Press its bulb |
 | Switch between Devanagari and IAST | **IAST** button |
 
-The current sūtra glows, applied sūtras stay dimly lit, sūtras still to come show a coloured ring, and sūtras not needed are grey. A blocked sūtra is crossed out, for example 6.1.102 in रामौ.
+The board is laid out as the Aṣṭādhyāyī itself, eight adhyāyas by four pādas. The current sūtra glows, applied sūtras stay dimly lit, sūtras still to come show a coloured ring, and sūtras not needed are grey. A blocked sūtra is crossed out, for example 6.1.102 in रामौ.
 
 ## What is inside
 
@@ -49,7 +49,7 @@ The front matter of *Prabhāvatīpradyumnam* (2nd ed., Hyderabad, 2005) has a ph
 
 ## Add a form
 
-Load a JSON file from **About → Add your own form**, or add it to `data/derivations.json`. Example:
+Load a JSON file under **Notes → Adding a form**, or add it to `data/derivations.json`. Example:
 
 ```json
 {
@@ -85,4 +85,4 @@ Bolli Sathyam. 2027. Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harka
 
 ## Licence
 
-Code and data: MIT, © 2026 Dr. Bolli Sathyam. The embedded font, Tiro Devanagari Sanskrit, is under the SIL Open Font License 1.1 (`src/FONT-LICENSE-OFL.txt`).
+Code and data: MIT, © 2026 Dr. Bolli Sathyam. The embedded fonts, Gentium Book Plus and Tiro Devanagari Sanskrit, are under the SIL Open Font License 1.1 (`src/fonts/`).

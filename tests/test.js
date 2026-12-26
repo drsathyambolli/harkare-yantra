@@ -22,4 +22,4 @@ t('IAST',()=>{ assert.equal(H.iast('ध्यायं ध्यायम्'),'
 t('Pratyayakośa references are a headword and a page of the 323-page book',()=>D.forEach(d=>d.steps.forEach(s=>{ if(s.k) assert(typeof s.k[0]==='string'&&Number.isInteger(s.k[1])&&s.k[1]>0&&s.k[1]<=323); })));
 t('a faulty derivation is refused',()=>{ assert.throws(()=>H.check({id:'x',form:'x',steps:[{s:'9.9.9',w:'a{prakrti}'}]},S)); assert.throws(()=>H.parseWord('राम')); });
 t('index.html is up to date and needs no network',()=>{ const h=rd('index.html'); assert(h.includes(rd('src/app.js'))&&h.includes(rd('src/engine.js'))); 
-  assert.deepEqual(JSON.parse(h.match(/id="derivations">(.*?)<\/script>/s)[1]),D); assert(!/(src|href)="?https?:|url\(["']?http|fetch\(/.test(h)); });
+  assert.deepEqual(JSON.parse(h.match(/id="derivations">(.*?)<\/script>/s)[1]),D); assert(!/<link|<img|src="?https?:|url\(["']?http|fetch\(/.test(h)); });

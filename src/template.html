@@ -4,22 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harkare-Yantra</title>
-<meta name="description" content="A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine by Dr. Bolli Sathyam.">
-<!-- Built by build.py from src/ and data/. Edit those, not this file. Tiro Devanagari Sanskrit is embedded under the SIL Open Font License 1.1. -->
+<meta name="description" content="A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine, by Bolli Sathyam.">
+<!-- Built by build.py from src/ and data/. Edit those, not this file. Embedded fonts: Gentium Book Plus and Tiro Devanagari Sanskrit, both SIL Open Font License 1.1. -->
 <style>__CSS__</style>
 </head>
 <body>
+<div class="page">
 <header>
- <h1>Harkare-Yantra · <span lang="sa">हर्करे-व्याकरणयन्त्रम्</span></h1>
- <p>A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine</p>
- <div class="tools"><button id="script" type="button">IAST</button><button id="theme" type="button">Dark</button><button id="about" type="button">About</button></div>
+ <h1><span lang="sa">हर्करे-व्याकरणयन्त्रम्</span> Harkare-Yantra</h1>
+ <div class="tools"><button id="script" type="button">IAST</button><button id="theme" type="button">Dark</button><a href="#notes">Notes</a></div>
+ <p class="sub">A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine</p>
+ <p class="by">Bolli Sathyam, Osmania University</p>
 </header>
 <main>
- <section class="p" aria-labelledby="h-p">
-  <h2 id="h-p">Prakriyā (derivation)</h2>
+ <section aria-labelledby="h-p">
+  <h2 id="h-p">Prakriyā</h2>
   <div id="play">
-  <select id="form" aria-label="Form to derive"></select>
-  <div class="ctl"><button id="first" type="button" aria-label="First step">⏮&#xFE0E;</button><button id="prev" type="button" aria-label="Previous step">◀&#xFE0E;</button><button id="next" type="button" aria-label="Next step">▶&#xFE0E;</button><button id="run" type="button">Run</button><span id="count"></span></div>
+   <select id="form" aria-label="Form to derive"></select>
+   <div class="ctl"><button id="first" type="button" aria-label="First step">⏮&#xFE0E;</button><button id="prev" type="button" aria-label="Previous step">◀&#xFE0E;</button><button id="next" type="button" aria-label="Next step">▶&#xFE0E;</button><button id="run" type="button">Run</button><span id="count"></span></div>
   </div>
   <div id="strip"></div>
   <p id="src"></p>
@@ -27,29 +29,34 @@
   <div id="rule" aria-live="polite"></div>
   <ol id="log"></ol>
  </section>
- <section class="p" aria-labelledby="h-b">
-  <h2 id="h-b">Sūtra board</h2>
-  <div id="board"></div>
-  <ul class="legend">
-   <li><i style="--c:var(--s)"></i>saṃjñā</li><li><i style="--c:var(--a)"></i>adhikāra / paribhāṣā</li><li><i style="--c:var(--v)"></i>vidhi</li><li><i style="--c:var(--n)"></i>niṣedha</li><li><i class="blk"></i>blocked</li>
-   <li><i class="q" style="--c:var(--prakrti)"></i>prakṛti</li><li><i class="q" style="--c:var(--vikarana)"></i>vikaraṇa</li><li><i class="q" style="--c:var(--pratyaya)"></i>pratyaya</li><li><i class="q" style="--c:var(--adesa)"></i>ādeśa / āgama</li><li><s>it</s> struck through</li>
-  </ul>
+ <section aria-labelledby="h-b">
+  <h2 id="h-b">Sūtra board, in the order of the Aṣṭādhyāyī</h2>
+  <table id="board"><thead><tr><th scope="col"><span aria-label="Adhyāya">a.</span></th><th scope="col">pāda 1</th><th scope="col">pāda 2</th><th scope="col">pāda 3</th><th scope="col">pāda 4</th></tr></thead><tbody></tbody></table>
+  <p class="key"><b>Bulbs.</b><i style="--c:var(--s)"></i>saṃjñā<i style="--c:var(--a)"></i>adhikāra or paribhāṣā<i style="--c:var(--v)"></i>vidhi<i style="--c:var(--n)"></i>niṣedha. A glowing bulb is the rule now applying, a tinted one has applied, a ring is still to come, and a crossed one is blocked.</p>
+  <p class="key"><b>Word.</b><i class="q" style="--c:var(--prakrti)"></i>prakṛti<i class="q" style="--c:var(--vikarana)"></i>vikaraṇa<i class="q" style="--c:var(--pratyaya)"></i>pratyaya<i class="q" style="--c:var(--adesa)"></i>ādeśa or āgama. An it-marker is <s>struck through</s>.</p>
  </section>
 </main>
-<dialog id="dlg" aria-labelledby="h-a">
- <h2 id="h-a">About Harkare-Yantra</h2>
- <p>Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, built a machine to teach the Aṣṭādhyāyī with coloured bulbs. This is a simulation in the spirit of his design, not a copy of the original hardware.</p>
- <p>The front matter of the 2005 edition of <i>Prabhāvatī-Pradyumnam</i> has a photograph of Harkare with his machine. It says he worked on it as a teaching aid called ‘Sanskrit Grammar Made Easy’, and lists reports in <i>Bharat Vani</i> (30 January 1965), <i>Organiser</i> (19 May 1965), <i>The Deccan Chronicle</i> (30 May 1965), <i>The Hindu</i> (29 August 1965) and <i>Veda Vani</i> (vol. 19, no. 9), and Government of India News Reel No. 856 (March 1965).</p>
- <p>Three of the nine forms come from his Sanskrit poem <i>Prabhāvatī-Pradyumnam</i>. The derivations are encoded by hand; the app does not choose the rules itself. Where a suffix is introduced, the app gives its page in Harkare’s <i>Pratyayakośa</i> (Hyderabad, 1983).</p>
- <h3>How to use it</h3>
- <p>Choose a form, then step with ◀&#xFE0E; ▶&#xFE0E; or the arrow keys, or press Run (space bar). Press a lit bulb to jump to the step where that sūtra fires.</p>
- <h3>Add your own form</h3>
- <p>Load a derivation file (JSON). It stays on this device and is gone when the page is closed. The format is in the project’s README.</p>
- <p><label>Derivation file <input id="file" type="file" accept=".json,application/json"></label></p>
- <p id="msg" role="alert"></p>
- <p>Dr. Bolli Sathyam. Open source (MIT).</p>
- <button id="close" type="button">Close</button>
-</dialog>
+<div class="notes" id="notes">
+ <section><h2>The machine</h2>
+  <p>Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, built a machine to teach the <i>Aṣṭādhyāyī</i> with coloured bulbs. This is a simulation in the spirit of his design, not a copy of the original hardware.</p>
+  <p>The front matter of the 2005 edition of <i>Prabhāvatīpradyumnam</i> has a photograph of Harkare with his machine, calls the scheme “Sanskrit Grammar Made Easy”, and lists these reports:</p>
+  <ul><li><i>Bharat Vani</i>, Poona, 30 January 1965</li><li>Government of India News Reel No. 856, March 1965</li><li><i>Organiser</i>, Delhi, 19 May 1965</li><li><i>The Deccan Chronicle</i>, Hyderabad, 30 May 1965</li><li><i>The Hindu</i>, Madras, 29 August 1965</li><li><i>Veda Vani</i>, Banaras, vol. 19, no. 9, p. 7</li></ul></section>
+ <section><h2>The derivations</h2>
+  <p>Three of the nine forms come from Harkare’s Sanskrit poem <i>Prabhāvatī-Pradyumnam</i>; the other six are paradigm forms of <i>rāma</i> and <i>bhū</i>. All are encoded by hand, and the app does not choose the rules itself. Where a suffix is introduced, its page in Harkare’s <i>Pratyayakośa</i> is given.</p></section>
+ <section><h2>Using the machine</h2>
+  <p>Step with ◀&#xFE0E; ▶&#xFE0E; or the arrow keys, or press Run or the space bar. Press a lit bulb to go to the step where that sūtra fires.</p></section>
+ <section><h2>Adding a form</h2>
+  <p>Load a derivation file (JSON). It stays on this device and is gone when the page is closed. The format is described in the <a href="https://github.com/drsathyambolli/harkare-yantra#add-a-form">README</a>.</p>
+  <p><label>Derivation file <input id="file" type="file" accept=".json,application/json"></label></p><p id="msg" role="alert"></p></section>
+ <section><h2>References</h2>
+  <p>Gunde Rao Harkare. 1983. <i>Pratyayakośa</i>. Department of Sanskrit, Osmania University, Hyderabad.</p>
+  <p>Gunde Rao Harkare. 2005. <i>Prabhāvatīpradyumnam</i>. Dr G. Hariharanath, Hyderabad.</p>
+  <p>Bolli Sathyam. 2025. <i>Prabhāvatī-Pradyumnam of Gunderao Harkare: A Study</i>. Ph.D. thesis, Osmania University, Hyderabad.</p></section>
+ <section><h2>To cite</h2>
+  <p>Bolli Sathyam. 2027. Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine. Demonstration, 9th International Sanskrit Computational Linguistics Symposium, Pune.</p>
+  <p>Open source, MIT licence.</p></section>
+</div>
+</div>
 <script type="application/json" id="sutras">__SUTRAS__</script>
 <script type="application/json" id="derivations">__DERIVATIONS__</script>
 <script>__ENGINE__</script>
