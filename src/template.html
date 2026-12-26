@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harkare-Yantra</title>
+<meta name="description" content="A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine by Dr. Bolli Sathyam.">
+<!-- Built by build.py from src/ and data/. Edit those, not this file. Tiro Devanagari Sanskrit is embedded under the SIL Open Font License 1.1. -->
+<style>__CSS__</style>
+</head>
+<body>
+<header>
+ <h1>Harkare-Yantra · <span lang="sa">हर्करे-व्याकरणयन्त्रम्</span></h1>
+ <p>A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine</p>
+ <div class="tools"><button id="script" type="button">IAST</button><button id="theme" type="button">Dark</button><button id="about" type="button">About</button></div>
+</header>
+<main>
+ <section class="p" aria-labelledby="h-p">
+  <h2 id="h-p">Prakriyā (derivation)</h2>
+  <div id="play">
+  <select id="form" aria-label="Form to derive"></select>
+  <div class="ctl"><button id="first" type="button" aria-label="First step">⏮&#xFE0E;</button><button id="prev" type="button" aria-label="Previous step">◀&#xFE0E;</button><button id="next" type="button" aria-label="Next step">▶&#xFE0E;</button><button id="run" type="button">Run</button><span id="count"></span></div>
+  </div>
+  <div id="strip"></div>
+  <p id="src"></p>
+  <div id="rule" aria-live="polite"></div>
+  <ol id="log"></ol>
+ </section>
+ <section class="p" aria-labelledby="h-b">
+  <h2 id="h-b">Sūtra board</h2>
+  <div id="board"></div>
+  <ul class="legend">
+   <li><i style="--c:var(--s)"></i>saṃjñā</li><li><i style="--c:var(--a)"></i>adhikāra / paribhāṣā</li><li><i style="--c:var(--v)"></i>vidhi</li><li><i style="--c:var(--n)"></i>niṣedha</li><li><i class="blk"></i>blocked</li>
+   <li><i class="q" style="--c:var(--prakrti)"></i>prakṛti</li><li><i class="q" style="--c:var(--vikarana)"></i>vikaraṇa</li><li><i class="q" style="--c:var(--pratyaya)"></i>pratyaya</li><li><i class="q" style="--c:var(--adesa)"></i>ādeśa / āgama</li><li><s>it</s> struck through</li>
+  </ul>
+ </section>
+</main>
+<dialog id="dlg" aria-labelledby="h-a">
+ <h2 id="h-a">About Harkare-Yantra</h2>
+ <p>Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, built a machine to teach the Aṣṭādhyāyī with coloured bulbs. This is a simulation in the spirit of his design, not a copy of the original hardware, which is known today only from descriptions.</p>
+ <p>Three of the nine forms come from his Sanskrit poem <i>Prabhāvatī-Pradyumnam</i>. The derivations are encoded by hand; the app does not choose the rules itself.</p>
+ <h3>How to use it</h3>
+ <p>Choose a form, then step with ◀&#xFE0E; ▶&#xFE0E; or the arrow keys, or press Run (space bar). Press a lit bulb to jump to the step where that sūtra fires.</p>
+ <h3>Add your own form</h3>
+ <p>Load a derivation file (JSON). It stays on this device and is gone when the page is closed. The format is in the project’s README.</p>
+ <p><label>Derivation file <input id="file" type="file" accept=".json,application/json"></label></p>
+ <p id="msg" role="alert"></p>
+ <p>Dr. Bolli Sathyam. Open source (MIT).</p>
+ <button id="close" type="button">Close</button>
+</dialog>
+<script type="application/json" id="sutras">__SUTRAS__</script>
+<script type="application/json" id="derivations">__DERIVATIONS__</script>
+<script>__ENGINE__</script>
+<script>__APP__</script>
+</body>
+</html>

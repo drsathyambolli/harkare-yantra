@@ -1,0 +1,74 @@
+# Harkare-Yantra · हर्करे-व्याकरणयन्त्रम्
+
+**A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine.**
+
+Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, built a machine that taught the *Aṣṭādhyāyī* with coloured bulbs. This app simulates Pāṇinian derivation in the spirit of his design. It is not a copy of the original hardware, which is known today only from descriptions.
+
+![The derivation of ātitheyaḥ at step 9 of 12](docs/screenshot.png)
+
+## Use it
+
+Open `index.html` in any modern browser. It is one file and needs no internet, so it works on a classroom projector or a phone.
+
+| To | Do this |
+|---|---|
+| Step through a form | ◀ ▶ or the arrow keys |
+| Play the whole prakriyā | **Run** or the space bar |
+| Go to the step where a sūtra fires | Press its bulb |
+| Switch between Devanagari and IAST | **IAST** button |
+
+The current sūtra glows, applied sūtras stay dimly lit, sūtras still to come show a coloured ring, and sūtras not needed are grey. A blocked sūtra is crossed out, for example 6.1.102 in रामौ.
+
+## What is inside
+
+Nine forms, 95 steps and 51 sūtras.
+
+| Form | Source | Steps |
+|---|---|---|
+| ध्यायं ध्यायम् | *Prabhāvatī-Pradyumnam* 2/143 | 10 |
+| आतिथेयः | *Prabhāvatī-Pradyumnam* 1/29 | 12 |
+| कुत्रत्यः | *Prabhāvatī-Pradyumnam* 4/50 | 12 |
+| रामः, रामौ, रामाः | paradigm | 31 |
+| रामम्, रामेण | paradigm | 13 |
+| भवति | paradigm | 17 |
+
+The derivations are encoded by hand. The app does not choose the rules itself.
+
+## Add a form
+
+Load a JSON file from **About → Add your own form**, or add it to `data/derivations.json`. Example:
+
+```json
+{
+  "id": "ramam",
+  "form": "रामम्",
+  "source": "rāma, 2nd case singular",
+  "meaning": "Rāma (object)",
+  "steps": [
+    {"s": "1.2.45", "w": "राम{prakrti}", "g": "rāma is a prātipadika."},
+    {"s": "4.1.2", "w": "राम{prakrti} + अम्{pratyaya}", "g": "The second-case singular ending is am."},
+    {"s": "6.1.107", "w": "रामम्{rupa}", "g": "The earlier vowel alone replaces both."}
+  ]
+}
+```
+
+- `s` is the sūtra, `w` the state of the word and `g` a short gloss.
+- Slots are joined by ` + `. Each has one role: `prakrti`, `vikarana`, `pratyaya`, `adesa`, `agama`, `pada` or `rupa` (the finished form).
+- An it-marker goes in square brackets and is struck through: `राम{prakrti} + स्{pratyaya}[उ]`.
+- `"blocks": "6.1.102"` marks a sūtra blocked at that step. `"blockedBy"` marks a step whose own sūtra is then blocked.
+- A sūtra that is not yet on the board must first be added to `data/sutras.json`.
+
+## Develop
+
+```bash
+python3 build.py      # joins src/ and data/ into index.html
+node tests/test.js    # checks the data, the counts and the engine
+```
+
+## Cite
+
+Bolli Sathyam. 2027. Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine. Demonstration, 9th International Sanskrit Computational Linguistics Symposium (ISCLS 2027), Deccan College, Pune.
+
+## Licence
+
+Code and data: MIT, © 2026 Dr. Bolli Sathyam. The embedded font, Tiro Devanagari Sanskrit, is under the SIL Open Font License 1.1 (`src/FONT-LICENSE-OFL.txt`).
