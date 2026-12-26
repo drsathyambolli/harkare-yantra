@@ -30,12 +30,14 @@ function board(){
         const x=about(id), e=el('button'); e.type='button'; e.style.setProperty('--c',`var(--${x[1]})`);
         e.title=`${id} ${H.iast(x[0])} (${TYPE[x[1]]})${x[2]&&': '+x[2]}`; e.setAttribute('aria-label',id+' '+H.iast(x[0]));
         e.append(el('span','l slow'),el('b','',id.split('.')[2]),skt(el('span','t'),x[0]));
-        e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}}; td.append(e); bulbEls[id]=e; });
+        e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}}; e.onmouseenter=e.onfocus=()=>read(id); e.onmouseleave=e.onblur=()=>read(); td.append(e); bulbEls[id]=e; });
       tr.append(td);
     }
     b.append(tr);
   }
 }
+// The line under the board names the lamp being pointed at, or else the one that is lit
+function read(id=d.steps[i].s){ const p=$('#read'), x=about(id); p.textContent=''; p.append(el('b','',id),skt(el('span'),x[0]),' ',el('em','',[TYPE[x[1]],x[2]].filter(Boolean).join(': '))); }
 function state(s,into){ slots(s).forEach((slot,n)=>{ if(n) into.append(' + '); slot.parts.forEach(p=>into.append(skt(el(p.it?'s':'span'),p.t))); }); return into; }
 function log(){
   const l=$('#log'); l.textContent='';
@@ -58,7 +60,7 @@ function go(k){
   $('#first').disabled=$('#prev').disabled=i===0; $('#next').disabled=i===d.steps.length-1;
   $('#src').textContent=d.engine?d.source:[d.group==='Harkare'?'Harkare, '+d.source:d.source,d.meaning].filter(Boolean).join(': ');
   const q=$('#verse'); q.hidden=!d.verse; if(d.verse) skt(q,d.verse);
-  log();
+  read(); log();
 }
 function stop(){ clearInterval(timer); timer=null; $('#run').textContent='Run'; }
 function run(){ if(timer) return stop(); if(i===d.steps.length-1) go(0); $('#run').textContent='Pause';

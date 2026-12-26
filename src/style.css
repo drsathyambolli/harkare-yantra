@@ -1,4 +1,5 @@
-/* A printed grammar: white page, black ink, ruled tables. The only colours are Harkare's bulbs. */
+/* The machine stands on one blackboard-green field, small enough to see whole, and its lamps really light. Around it is a quiet
+   printed page. Piṅgala-Śodhana is the companion site: same page, with a tawny-gold field. */
 __FONTS__
 :root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#555;--faint:#737373;--line:#c9c9c9;--rule:#111;
 --s:#1f63c9;--a:#7a45c4;--v:#cf3b1d;--n:#c98200;--u:#777;--prakrti:#1f8a4c;--vikarana:#b89000;--pratyaya:#cf3b1d;--adesa:#128a8a;--agama:#128a8a;--pada:#777;--rupa:#111;
@@ -8,9 +9,9 @@ __FONTS__
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--txt);font-synthesis-weight:none}
 [lang=sa]{font-family:var(--skt)}
-.page{max-width:1380px;margin:0 auto;padding:0 28px 48px}
-header{display:grid;grid-template-columns:1fr auto;gap:2px 32px;align-items:end;padding:22px 0 12px;border-bottom:5px double var(--rule)}
-h1{font-size:36px;line-height:1.15;margin:0;font-weight:400}h1 [lang=sa]{margin-right:.35em}
+:root{--side:clamp(18px,3vw,44px)}.page{padding:0 var(--side) 48px}
+header{display:grid;grid-template-columns:1fr auto;gap:2px 32px;align-items:end;padding:16px 0 12px}
+h1{font-size:27px;line-height:1.25;margin:0;font-weight:400}h1 [lang=sa]{font-size:40px;margin-right:.3em}
 header p{margin:0}.sub{font-style:italic;font-size:18px}
 .by{text-align:right}.tools{display:flex;gap:18px;justify-content:flex-end}
 button,select,input{font:inherit;color:inherit}
@@ -18,7 +19,10 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .tools button,.tools a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;min-height:32px;display:inline-flex;align-items:center}
 .tools button:hover,.tools a:hover{text-decoration-thickness:3px}
 :focus-visible{outline:3px solid var(--s);outline-offset:2px}
-main{display:grid;grid-template-columns:minmax(330px,4fr) 7fr;gap:0 44px;padding-top:18px;align-items:start}
+main{--bg:#153b32;--ink:#f7f6f0;--mute:#c5d3cb;--faint:#9db3a8;--line:#3d6458;--rule:#8fa99d;--s:#86b8ff;--a:#d0a8ff;--v:#ff6a4a;--n:#ffc23d;--u:#dfe5de;--prakrti:#7fe0a6;--vikarana:#ffd84a;--pratyaya:#ff8468;--adesa:#66dede;--agama:#66dede;--pada:#c5d3cb;--rupa:#f7f6f0;color-scheme:dark;
+background:var(--bg);color:var(--ink);margin:0 calc(var(--side)*-1);padding:18px var(--side) 26px;display:grid;grid-template-columns:minmax(330px,4.2fr) 7fr;gap:0 48px;align-items:start}
+:root[data-theme=dark] main{--bg:#123029}
+main h2{font-size:18px;font-weight:400;font-style:italic;margin:0 0 6px}
 h2{font-size:21px;line-height:1.3;margin:0 0 8px;font-weight:700}
 #form{width:100%;min-height:44px;background:var(--bg);border:0;border-bottom:1px solid var(--rule);border-radius:0;font-size:18px;padding:0 4px;cursor:pointer}
 #mode{display:flex;gap:22px;margin:0 0 6px;border-bottom:1px solid var(--line)}
@@ -43,59 +47,54 @@ h2{font-size:21px;line-height:1.3;margin:0 0 8px;font-weight:700}
 #run{border:1px solid var(--rule);padding:0 20px;min-height:38px;margin-left:6px;font-weight:700}
 #count{margin-left:auto;font-style:italic;color:var(--mute)}
 /* The word, glossed between the lines */
-#strip{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 12px;padding:14px 0 4px;min-height:122px}
+#strip{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 12px;padding:14px 0 4px;min-height:142px}
 .slot{--c:var(--pada);text-align:center}
-.slot b{display:block;font:400 46px/1.5 var(--skt);white-space:nowrap;padding:0 4px;border-bottom:5px solid var(--c)}
-.latin .slot b{font:400 38px/1.8 var(--txt)}
+.slot b{display:block;font:400 clamp(46px,5.2vw,76px)/1.45 var(--skt);white-space:nowrap;padding:0 4px;border-bottom:5px solid var(--c)}
+.latin .slot b{font:400 52px/1.75 var(--txt)}
 .slot small{display:block;font-size:16px;font-style:italic;line-height:1.5}
 .slot s{color:var(--faint);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--ink);margin:0 1px}
-.plus{font-size:28px;line-height:69px;color:var(--mute)}
+.plus{font-size:32px;line-height:clamp(66px,7.5vw,110px);color:var(--mute)}
 #src{margin:4px 0 0;color:var(--mute)}
 #verse{margin:0;font-size:19px;line-height:1.6}
-#rule{--c:var(--v);border-block:1px solid var(--rule);margin-top:12px;padding:10px 0 12px;min-height:168px}
-#rule h3{margin:0;font-size:23px;line-height:1.4;font-weight:400;overflow-wrap:anywhere}
-#rule h3 b{margin-right:8px}#rule h3::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:9px}
+#rule{--c:var(--v);border-top:1px solid var(--rule);margin-top:12px;padding:12px 0 0;min-height:150px}
+#rule h3{position:relative;padding-left:28px;margin:0;font-size:23px;line-height:1.4;font-weight:400;overflow-wrap:anywhere}
+#rule h3 b{margin-right:8px}#rule h3::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 2px var(--c)}
 #rule p{margin:4px 0 0}#rule .en{color:var(--mute);font-size:16px;line-height:1.4}
 /* The prakriyā as a grammar prints it: form on the left, sūtra on the right */
-#log{list-style:none;margin:10px 0 0;padding:0}
+#work{padding:20px 0 0}#work h2{margin-bottom:4px}
+#log{list-style:none;margin:0;padding:0;columns:3 330px;column-gap:44px}#log li{break-inside:avoid}
 #log button{display:grid;grid-template-columns:1.6em 1fr auto;gap:8px;width:100%;min-height:32px;text-align:left;align-items:baseline;border-bottom:1px dotted var(--line)}
 #log button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 #log i{font-style:normal;text-align:right;color:var(--faint)}#log .w{font-size:19px;line-height:1.55}
 #log s{color:var(--faint)}#log .now{font-weight:700}#log .now .w{font-weight:400}
-/* The sūtra board: eight adhyāyas by four pādas */
-#board{width:100%;border-collapse:collapse;table-layout:fixed;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
-#board th{font-weight:400;font-style:italic;font-size:16px;padding:4px 6px}
-#board thead th{border-bottom:1px solid var(--rule);text-align:left}
+/* The sūtra board: eight adhyāyas by four pādas, a lamp for every sūtra */
+#board{width:100%;border-collapse:collapse;table-layout:fixed}
+#board th{font-weight:400;font-style:italic;font-size:16px;padding:2px 6px 6px;text-align:left;color:var(--mute)}
 #board thead th:first-child,#board tbody th{width:34px;text-align:center}
-#board tbody th{font:700 22px/1 var(--txt);vertical-align:top;padding-top:10px}
-#board td{vertical-align:top;padding:5px 4px;border-left:1px solid var(--line)}
-#board tbody tr+tr>*{border-top:1px solid var(--line)}
-#board td:empty::after{content:"–";color:var(--line);padding-left:6px}
-.bulb{--c:var(--v);display:grid;grid-template-columns:14px 1.65em 1fr;gap:7px;align-items:center;width:100%;min-height:25px;text-align:left;padding:0 3px;line-height:1.3;font-size:16px}
-.bulb .l{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);position:relative}
-.bulb b{font-variant-numeric:tabular-nums;font-weight:400}
-.bulb .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.65}
+#board tbody th{font:700 24px/1 var(--txt);vertical-align:middle;padding:0;color:var(--ink)}
+#board td{vertical-align:middle;padding:5px 4px;border:1px solid var(--line);height:52px}
+.bulb{--c:var(--v);display:inline-grid;justify-items:center;gap:1px;width:42px;min-height:44px;padding:3px 0 0;font-size:15px;line-height:1.1;vertical-align:top}
+.bulb .l{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);position:relative}
+.bulb b{font-variant-numeric:tabular-nums;font-weight:400}.bulb .t{display:none}
 .bulb.off{color:var(--faint);cursor:default}
-.bulb.wait .l{border-color:var(--c);border-width:2px}
-.bulb.done .l{background:color-mix(in srgb,var(--c) 45%,var(--bg));border-color:var(--c)}
-.bulb.now b{font-weight:700}.bulb.now{box-shadow:inset 0 -2px var(--c)}
-.bulb.now .l{background:var(--c);border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 0 16px 5px var(--c)}
-.bulb.blocked{color:var(--ink)}.bulb.blocked .t{text-decoration:line-through}
-.bulb.blocked .l{border-color:var(--n)}.bulb.blocked .l::after{content:"";position:absolute;left:-4px;right:-4px;top:4.5px;height:2.5px;background:var(--n);transform:rotate(-45deg)}
-.bulb:not(.off):hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.bulb.wait .l{border-color:var(--c)}
+.bulb.done .l{background:color-mix(in srgb,var(--c) 50%,var(--bg));border-color:var(--c)}
+.bulb.now b{font-weight:700}
+.bulb.now .l{background:radial-gradient(circle at 42% 38%,#fff 0 12%,var(--c) 58%);border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent),0 0 30px 11px var(--c)}
+.bulb.blocked{color:var(--ink)}.bulb.blocked .l{border-color:var(--n)}.bulb.blocked .l::after{content:"";position:absolute;left:-5px;right:-5px;top:7.5px;height:3px;background:var(--n);transform:rotate(-45deg)}
+.bulb:not(.off):hover .l{outline:2px solid var(--ink);outline-offset:3px}
+#read{overflow-wrap:anywhere;margin:10px 0 0;min-height:52px;line-height:1.5;font-size:17px}#read b{margin-right:6px}#read em{color:var(--mute)}
 .slow{transition:background .25s,box-shadow .25s}
-.key{margin:8px 0 0;font-size:16px;line-height:1.7}
+.key{margin:4px 0 0;font-size:16px;line-height:1.6;color:var(--mute)}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin:0 5px 0 12px}.key i:first-of-type{margin-left:4px}.key i.q{height:5px;border-radius:0;width:18px;vertical-align:3px}
-.notes{border-top:1px solid var(--rule);margin-top:30px;padding-top:16px;columns:2;column-gap:44px}
+.notes{border-top:1px solid var(--rule);margin-top:26px;padding-top:18px;columns:3 340px;column-gap:44px}
 .notes section{break-inside:avoid;margin-bottom:18px}.notes p{margin:0 0 8px}.notes ul{margin:0;padding-left:1.2em}
 .notes input{max-width:100%}.notes a{color:inherit}
 #msg{font-weight:700;min-height:1.5em}
-@media(max-width:1020px){main{grid-template-columns:minmax(0,1fr);gap:28px}.notes{columns:1}}
-@media(max-width:700px){.page{padding:0 14px 32px}header{grid-template-columns:1fr;padding-top:14px}h1{font-size:28px}.by{text-align:left}.tools{justify-content:flex-start}
-.slot b{font-size:36px}.latin .slot b{font-size:28px}.plus{line-height:54px;font-size:22px}#strip{gap:4px 8px}
-#play{position:sticky;top:0;z-index:2;background:var(--bg);padding-bottom:4px;border-bottom:1px solid var(--rule)}
-#board,#board tbody{display:block}#board thead{display:none}#board tbody tr{display:grid;grid-template-columns:30px 1fr;border-top:1px solid var(--rule)}#board tbody tr:first-child{border:0}
-#board tbody th{grid-row:1/9;border:0}#board td{display:block;grid-column:2;border:0;border-left:1px solid var(--line);padding:2px 4px}#board tbody tr>td{border-top:0}#board td:empty{display:none}
-#board td::before{content:attr(data-p);display:block;font-style:italic;font-size:15px;color:var(--mute);padding-left:3px}.bulb{min-height:36px}}
+@media(max-width:1020px){main{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:700px){:root{--side:14px}header{grid-template-columns:1fr;padding-top:14px}h1 [lang=sa]{font-size:31px;display:block}h1{font-size:23px}.by{text-align:left}.tools{justify-content:flex-start}
+.slot b{font-size:44px}.latin .slot b{font-size:36px}.plus{line-height:64px;font-size:24px}#strip{gap:4px 8px;min-height:112px}
+#play{position:sticky;top:0;z-index:2;background:var(--bg);padding-bottom:4px;border-bottom:1px solid var(--line)}
+#board td{padding:3px 1px;text-align:center}#board thead th:first-child,#board tbody th{width:22px}#board tbody th{font-size:20px}#board th{font-size:14px;padding:2px 2px 5px}.bulb{width:38px}}
 @media(prefers-reduced-motion:reduce){.slow{transition:none}}
 @media print{.tools,.ctl{display:none}}
