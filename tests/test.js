@@ -19,6 +19,7 @@ t('rāmau: 6.1.102 is blocked by 6.1.104 before 6.1.88',()=>{ const d=by('ramau'
   assert.equal(d.steps[i-1].s,'6.1.102'); assert.equal(d.steps[i+1].s,'6.1.88'); assert.equal(H.bulbs(Object.keys(S),d,i)['6.1.102'],'blocked'); assert.equal(H.bulbs(Object.keys(S),d,i+1)['6.1.102'],'blocked'); });
 t('a bulb jumps to its next firing',()=>{ const d=by('kutratya'); assert.equal(H.jump(d,'1.3.3',0),1); assert.equal(H.jump(d,'1.3.3',1),7); assert.equal(H.jump(d,'1.3.3',7),1); assert.equal(H.jump(d,'8.4.2',0),-1); });
 t('IAST',()=>{ assert.equal(H.iast('ध्यायं ध्यायम्'),'dhyāyaṃ dhyāyam'); assert.equal(H.iast('तद्धितेष्वचामादेः'),'taddhiteṣvacāmādeḥ'); assert.equal(H.iast('एचोऽयवायावः'),'eco’yavāyāvaḥ'); });
+t('Pratyayakośa references are a headword and a page of the 323-page book',()=>D.forEach(d=>d.steps.forEach(s=>{ if(s.k) assert(typeof s.k[0]==='string'&&Number.isInteger(s.k[1])&&s.k[1]>0&&s.k[1]<=323); })));
 t('a faulty derivation is refused',()=>{ assert.throws(()=>H.check({id:'x',form:'x',steps:[{s:'9.9.9',w:'a{prakrti}'}]},S)); assert.throws(()=>H.parseWord('राम')); });
 t('index.html is up to date and needs no network',()=>{ const h=rd('index.html'); assert(h.includes(rd('src/app.js'))&&h.includes(rd('src/engine.js'))); 
   assert.deepEqual(JSON.parse(h.match(/id="derivations">(.*?)<\/script>/s)[1]),D); assert(!/(src|href)="?https?:|url\(["']?http|fetch\(/.test(h)); });

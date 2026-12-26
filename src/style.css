@@ -30,6 +30,7 @@ button:disabled{opacity:.45;cursor:default}
 .slot s{color:var(--faint);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--v);margin:0 1px}
 .plus{font-size:22px;color:var(--mute)}
 #src{color:var(--mute);font-size:14px;margin:8px 0 12px}
+#verse{margin:-6px 0 12px;font-size:18px;line-height:1.6}#verse[hidden]{display:none}
 #rule{--c:var(--v);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:10px 14px;min-height:148px}
 #rule h3{margin:0;font-size:19px;font-weight:400;overflow-wrap:anywhere}#rule h3 b{margin-right:6px}
 #rule p{margin:4px 0 0}#rule .en{color:var(--mute);font-size:14px}

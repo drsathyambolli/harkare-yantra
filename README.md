@@ -2,7 +2,7 @@
 
 **A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine.**
 
-Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, built a machine that taught the *Aṣṭādhyāyī* with coloured bulbs. This app simulates Pāṇinian derivation in the spirit of his design. It is not a copy of the original hardware, which is known today only from descriptions.
+Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, built a machine that taught the *Aṣṭādhyāyī* with coloured bulbs. This app simulates Pāṇinian derivation in the spirit of his design. It is not a copy of the original hardware.
 
 ![The derivation of ātitheyaḥ at step 9 of 12](docs/screenshot.png)
 
@@ -32,7 +32,20 @@ Nine forms, 95 steps and 51 sūtras.
 | रामम्, रामेण | paradigm | 13 |
 | भवति | paradigm | 17 |
 
-The derivations are encoded by hand. The app does not choose the rules itself.
+The derivations are encoded by hand. The app does not choose the rules itself. The sūtra sequences of Harkare’s three forms follow Chapter 5.3 of Bolli Sathyam’s thesis (Osmania University).
+
+Where a suffix is introduced, the app gives its page in Harkare’s *Pratyayakośa* (Hyderabad, 1983). Only page numbers are given: the text of the dictionary is still in copyright and is not included.
+
+## Harkare’s machine in the sources
+
+The front matter of *Prabhāvatīpradyumnam* (2nd ed., Hyderabad, 2005) has a photograph of Harkare with his machine, calls the scheme “Sanskrit Grammar Made Easy”, and lists these reports:
+
+- *Bharat Vani* (Sanskrit), Poona, 30 January 1965
+- Government of India News Reel No. 856, “Sanskrit Made Easy”, March 1965
+- *Organiser*, Delhi, 19 May 1965
+- *The Deccan Chronicle*, Hyderabad, 30 May 1965
+- *The Hindu*, Madras, 29 August 1965
+- *Veda Vani* (Hindi), Banaras, vol. 19, no. 9, p. 7
 
 ## Add a form
 
@@ -56,6 +69,7 @@ Load a JSON file from **About → Add your own form**, or add it to `data/deriva
 - Slots are joined by ` + `. Each has one role: `prakrti`, `vikarana`, `pratyaya`, `adesa`, `agama`, `pada` or `rupa` (the finished form).
 - An it-marker goes in square brackets and is struck through: `राम{prakrti} + स्{pratyaya}[उ]`.
 - `"blocks": "6.1.102"` marks a sūtra blocked at that step. `"blockedBy"` marks a step whose own sūtra is then blocked.
+- Optional: `"k": ["अम्", 35]` on a step gives a page of the *Pratyayakośa*, and `"verse"` on a form quotes the line where it occurs.
 - A sūtra that is not yet on the board must first be added to `data/sutras.json`.
 
 ## Develop

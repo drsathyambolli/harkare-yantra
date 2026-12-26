@@ -40,11 +40,13 @@ function go(k){
     e.append(b,el('small','',H.ROLES[slot.role]+(slot.parts.some(p=>p.it)?' · it':''))); st.append(e); });
   const r=$('#rule'); r.style.setProperty('--c',`var(--${info[1]})`); r.textContent='';
   const h=el('h3'); h.append(el('b','',s.s),skt(el('span'),info[0])); r.append(h,el('p','',s.g||''),el('p','en',`${TYPE[info[1]]}: ${info[2]}`));
+  if(Array.isArray(s.k)){const k=el('p','en'); k.append(skt(el('span'),String(s.k[0])),` in Harkare’s Pratyayakośa: p. ${s.k[1]}`); r.append(k);}
   const state=H.bulbs(ORDER,d,i);
   for(const id of ORDER){ const e=bulbEls[id]; e.className='bulb slow '+state[id]; e.disabled=H.jump(d,id,i)<0; }
   $('#count').textContent=`step ${i+1} / ${d.steps.length}`;
   $('#first').disabled=$('#prev').disabled=i===0; $('#next').disabled=i===d.steps.length-1;
   $('#src').textContent=[d.group==='Harkare'?'Harkare, '+d.source:d.source,d.meaning].filter(Boolean).join(': ');
+  const q=$('#verse'); q.hidden=!d.verse; if(d.verse) skt(q,d.verse);
   log();
 }
 function stop(){ clearInterval(timer); timer=null; $('#run').textContent='Run'; }
