@@ -39,3 +39,4 @@ t('the word search puts the expected analysis first',()=>{ const say=g=>(g.stem|
 t('every analysis that the search offers derives the word that was typed, and can be drawn',()=>['भवति','क्रियमाणम्','देवेषु','कर्तव्यम्'].forEach(x=>{ const w=W.norm(W.toSlp(x)); find(x).forEach(g=>g.cells.forEach(c=>{ const d=ev(c.lisp).find(y=>W.norm(y.text)===w); assert(d,c.lisp);
   const s=W.steps(d,H.iast).steps; assert(s.length>3); s.forEach(y=>{ assert(y.slots.length&&y.g); y.slots.forEach(z=>assert(H.ROLES[z.role])); }); })); }));
 t('a word that is not Sanskrit script is refused',()=>{ assert.equal(W.toSlp('కమలం'),null); assert.equal(W.toSlp('xyz1'),null); });
+t('the example form in examples/ is valid',()=>{ const x=JSON.parse(rd('examples/my-form-example.json')); H.check(x,JSON.parse(rd('data/sutras.json'))); });
