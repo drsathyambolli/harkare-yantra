@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Join src/ and data/ into the single offline file index.html.  Run: python3 build.py"""
-import base64, gzip, json, pathlib
+import base64, json, pathlib
 R = pathlib.Path(__file__).parent
 rd = lambda p: (R / p).read_text(encoding="utf-8")
 js = lambda p: json.dumps(json.loads(rd(p)), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -12,18 +12,11 @@ for w in (400, 700):
     more = f"font-weight:{w}"
     fonts += [face("Noto UI", f"noto-sans-latin-{w}-normal.woff2", LATIN, more), face("Noto UI", f"noto-sans-latin-ext-{w}-normal.woff2", EXT, more),
               face("Noto Skt", f"noto-sans-devanagari-devanagari-{w}-normal.woff2", "U+900-97F,U+1CD0-1CFF,U+200C-200D,U+25CC,U+A8E0-A8FF", more)]
-tsv = lambda f: [l.split("\t") for l in rd(f"engine/data/{f}.tsv").splitlines()[1:] if l]
-texts = {"dhatu": rd("engine/data/dhatupatha.tsv"), "sutra": {r[0]: r[1] for r in tsv("sutrapatha")},
-         "varttika": {r[0]: r[1] for r in tsv("varttikas")}, "stems": sorted({r[0] for r in tsv("shabdapatha")})}
-pack = lambda b: base64.b64encode(b).decode()
 html = rd("src/template.html")
 for k, v in {
     "__CSS__": rd("src/style.css").replace("__FONTS__", "\n".join(fonts)),
     "__SUTRAS__": js("data/sutras.json"), "__DERIVATIONS__": js("data/derivations.json"),
-    "__ENGINE__": rd("src/engine.js"), "__WORDS__": rd("src/words.js"), "__APP__": rd("src/app.js"), "__ANY__": rd("src/any.js"),
-    "__GLUE__": rd("engine/dist/engine.js"), "__WORKER__": rd("src/worker.js"),
-    "__WASM__": pack((R / "engine/dist/engine.wasm.gz").read_bytes()),
-    "__TEXTS__": pack(gzip.compress(json.dumps(texts, ensure_ascii=False).encode(), 9, mtime=0))}.items():
+    "__ENGINE__": rd("src/engine.js"), "__APP__": rd("src/app.js")}.items():
     html = html.replace(k, v)
 (R / "index.html").write_text(html, encoding="utf-8", newline="\n")
 print("index.html", len(html) // 1024, "KB")

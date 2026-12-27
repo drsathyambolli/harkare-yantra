@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below. For a derivation made under “Any word”, cite vidyut-prakriya as well."
+message: "If you use this software, please cite it as below."
 title: "Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine"
 type: software
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-27
 license: MIT
 repository-code: "https://github.com/drsathyambolli/harkare-yantra"
