@@ -7,9 +7,11 @@ js = lambda p: json.dumps(json.loads(rd(p)), ensure_ascii=False, separators=(","
 b64 = lambda f: base64.b64encode((R / "src/fonts" / f).read_bytes()).decode()
 face = lambda fam, f, rng, more="": f'@font-face{{font-family:"{fam}";src:url(data:font/woff2;base64,{b64(f)}) format("woff2");unicode-range:{rng};font-display:block;{more}}}'
 LATIN, EXT = "U+21-9F,U+A1-FF,U+2B0-2BB,U+2C6,U+2010-201F,U+2022-203A", "U+20,U+A0,U+100-2AF,U+300-36F,U+1E00-1EFF,U+2020"
-fonts = [face("Tiro Skt", "tiro-devanagari-sanskrit.woff2", "U+900-97F,U+1CD0-1CFF,U+200C-200D,U+25CC,U+A8E0-A8FF")]
-for w, more in {"400-normal": "", "400-italic": "font-style:italic", "700-normal": "font-weight:700"}.items():
-    fonts += [face("Gentium Y", f"gentium-book-plus-latin-{w}.woff2", LATIN, more), face("Gentium Y", f"gentium-book-plus-latin-ext-{w}.woff2", EXT, more)]
+fonts = []
+for w in (400, 700):
+    more = f"font-weight:{w}"
+    fonts += [face("Noto UI", f"noto-sans-latin-{w}-normal.woff2", LATIN, more), face("Noto UI", f"noto-sans-latin-ext-{w}-normal.woff2", EXT, more),
+              face("Noto Skt", f"noto-sans-devanagari-devanagari-{w}-normal.woff2", "U+900-97F,U+1CD0-1CFF,U+200C-200D,U+25CC,U+A8E0-A8FF", more)]
 tsv = lambda f: [l.split("\t") for l in rd(f"engine/data/{f}.tsv").splitlines()[1:] if l]
 texts = {"dhatu": rd("engine/data/dhatupatha.tsv"), "sutra": {r[0]: r[1] for r in tsv("sutrapatha")},
          "varttika": {r[0]: r[1] for r in tsv("varttikas")}, "stems": sorted({r[0] for r in tsv("shabdapatha")})}

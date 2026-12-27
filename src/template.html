@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harkare-Yantra</title>
 <meta name="description" content="A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine, by Bolli Sathyam.">
-<!-- Built by build.py from src/ and data/. Edit those, not this file. Embedded fonts: Gentium Book Plus and Tiro Devanagari Sanskrit, both SIL Open Font License 1.1. Embedded engine: vidyut-prakriya, Copyright (c) 2022 ambuda.org, MIT licence (engine/LICENSE-vidyut.txt). -->
+<!-- Built by build.py from src/ and data/. Edit those, not this file. Embedded fonts: Noto Sans and Noto Sans Devanagari, SIL Open Font License 1.1. Embedded engine: vidyut-prakriya, Copyright (c) 2022 ambuda.org, MIT licence (engine/LICENSE-vidyut.txt). -->
 <style>__CSS__</style>
 </head>
 <body>
 <div class="page">
 <header>
- <h1><span lang="sa">हर्करे-व्याकरणयन्त्रम्</span> Harkare-Yantra</h1>
+ <h1>Harkare-Yantra · <span lang="sa">हर्करे-व्याकरणयन्त्रम्</span></h1>
  <div class="tools"><button id="script" type="button">IAST</button><button id="theme" type="button">Dark</button><a href="#notes">Notes</a></div>
- <p class="sub">A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine</p>
+ <p class="sub">A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine: every sūtra a bulb, every part of the word a colour</p>
  <p class="by">Bolli Sathyam, Osmania University</p>
 </header>
 <main>
- <section aria-labelledby="h-p">
-  <h2 id="h-p">Prakriyā, step by step</h2>
+ <section class="p" aria-labelledby="h-p">
+  <h2 id="h-p">Prakriyā (derivation)</h2>
   <p id="mode"><button type="button" data-m="nine" aria-pressed="true">Nine forms</button><button type="button" data-m="any" aria-pressed="false">Any word</button></p>
   <div id="any" hidden>
    <form id="ask"><label for="word">A Sanskrit word, in Devanagari or IAST</label><div class="row"><input id="word" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="गच्छन्ति"><button id="find" type="submit">Find</button></div></form>
@@ -47,16 +47,16 @@
   <p id="src"></p>
   <p id="verse" hidden></p>
   <div id="rule" aria-live="polite"></div>
+  <ol id="log" aria-label="Steps so far"></ol>
  </section>
- <section aria-labelledby="h-b">
-  <h2 id="h-b">Sūtra board, in the order of the Aṣṭādhyāyī</h2>
-  <table id="board"><thead><tr><th scope="col"><span aria-label="Adhyāya">a.</span></th><th scope="col">pāda 1</th><th scope="col">pāda 2</th><th scope="col">pāda 3</th><th scope="col">pāda 4</th></tr></thead><tbody></tbody></table>
-  <p id="read"></p>
-  <p class="key"><b>Bulbs.</b><i style="--c:var(--s)"></i>saṃjñā<i style="--c:var(--a)"></i>adhikāra or paribhāṣā<i style="--c:var(--v)"></i>vidhi<i style="--c:var(--n)"></i>niṣedha<span id="ukey" hidden><i style="--c:var(--u)"></i>not classified</span>. A glowing lamp is the rule now applying, a tinted one has applied, a ring is still to come, and a crossed one is blocked.</p>
-  <p class="key"><b>Word.</b><i class="q" style="--c:var(--prakrti)"></i>prakṛti<i class="q" style="--c:var(--vikarana)"></i>vikaraṇa<i class="q" style="--c:var(--pratyaya)"></i>pratyaya<i class="q" style="--c:var(--adesa)"></i>ādeśa or āgama. An it-marker is <s>struck through</s>.</p>
+ <section class="p" aria-labelledby="h-b">
+  <h2 id="h-b">Sūtra board</h2>
+  <div id="board"></div>
+  <ul class="legend">
+   <li><i style="--c:var(--s)"></i>saṃjñā</li><li><i style="--c:var(--a)"></i>adhikāra / paribhāṣā</li><li><i style="--c:var(--v)"></i>vidhi</li><li><i style="--c:var(--n)"></i>niṣedha</li><li id="ukey" hidden><i style="--c:var(--u)"></i>not classified</li><li><i class="blk"></i>blocked</li><li><i class="q" style="--c:var(--prakrti)"></i>prakṛti</li><li><i class="q" style="--c:var(--vikarana)"></i>vikaraṇa</li><li><i class="q" style="--c:var(--pratyaya)"></i>pratyaya</li><li><i class="q" style="--c:var(--adesa)"></i>ādeśa / āgama</li><li><i class="q" style="--c:var(--pada)"></i>it (struck through)</li>
+  </ul>
  </section>
 </main>
-<section id="work"><h2>Steps so far</h2><ol id="log"></ol></section>
 <div class="notes" id="notes">
  <section><h2>The machine</h2>
   <p>Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, built a machine to teach the <i>Aṣṭādhyāyī</i> with coloured bulbs. This is a simulation in the spirit of his design, not a copy of the original hardware.</p>

@@ -20,29 +20,20 @@ function menu(){
 }
 const bulbEls={};
 function board(){
-  const b=$('#board tbody'); b.textContent='';
+  const b=$('#board'); b.textContent='';
   for(const k in bulbEls) delete bulbEls[k];
-  for(let a=1;a<=8;a++){
-    const tr=el('tr'), th=el('th','',a); th.scope='row'; tr.append(th);
-    for(let p=1;p<=4;p++){
-      const td=el('td'); td.dataset.p=`${a}.${p}`;
-      ORDER.filter(id=>id.startsWith(`${a}.${p}.`)).forEach(id=>{
-        const x=about(id), e=el('button'); e.type='button'; e.style.setProperty('--c',`var(--${x[1]})`);
-        e.title=`${id} ${H.iast(x[0])} (${TYPE[x[1]]})${x[2]&&': '+x[2]}`; e.setAttribute('aria-label',id+' '+H.iast(x[0]));
-        e.append(el('span','l slow'),el('b','',id.split('.')[2]),skt(el('span','t'),x[0]));
-        e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}}; e.onmouseenter=e.onfocus=()=>read(id); e.onmouseleave=e.onblur=()=>read(); td.append(e); bulbEls[id]=e; });
-      tr.append(td);
-    }
-    b.append(tr);
+  for(const id of ORDER){
+    const x=about(id), e=el('button'), t=el('span','x'); e.type='button'; e.style.setProperty('--c',`var(--${x[1]})`);
+    e.title=`${id} ${H.iast(x[0])} (${TYPE[x[1]]})${x[2]&&': '+x[2]}`;
+    t.append(el('b','',id),skt(el('span'),x[0])); e.append(el('span','l slow'),t);
+    e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}}; b.append(e); bulbEls[id]=e;
   }
 }
-// The line under the board names the lamp being pointed at, or else the one that is lit
-function read(id=d.steps[i].s){ const p=$('#read'), x=about(id); p.textContent=''; p.append(el('b','',id),skt(el('span'),x[0]),' ',el('em','',[TYPE[x[1]],x[2]].filter(Boolean).join(': '))); }
 function state(s,into){ slots(s).forEach((slot,n)=>{ if(n) into.append(' + '); slot.parts.forEach(p=>into.append(skt(el(p.it?'s':'span'),p.t))); }); return into; }
 function log(){
   const l=$('#log'); l.textContent='';
   d.steps.forEach((s,k)=>{ if(k>i) return; const li=el('li',k===i?'now':''),b=el('button'); b.type='button';
-    b.append(el('i','',k+1),state(s,el('span','w')),el('span','',s.s)); b.onclick=()=>{stop();go(k);}; if(k===i) b.setAttribute('aria-current','step'); li.append(b); l.append(li); });
+    b.append(el('i','',k+1+'.'),el('span','',s.s),skt(el('span'),about(s.s)[0])); b.title=state(s,el('span')).textContent; b.onclick=()=>{stop();go(k);}; if(k===i) b.setAttribute('aria-current','step'); li.append(b); l.append(li); });
 }
 function go(k){
   i=Math.max(0,Math.min(k,d.steps.length-1)); const s=d.steps[i], info=about(s.s);
@@ -60,7 +51,7 @@ function go(k){
   $('#first').disabled=$('#prev').disabled=i===0; $('#next').disabled=i===d.steps.length-1;
   $('#src').textContent=d.engine?d.source:[d.group==='Harkare'?'Harkare, '+d.source:d.source,d.meaning].filter(Boolean).join(': ');
   const q=$('#verse'); q.hidden=!d.verse; if(d.verse) skt(q,d.verse);
-  read(); log();
+  log();
 }
 function stop(){ clearInterval(timer); timer=null; $('#run').textContent='Run'; }
 function run(){ if(timer) return stop(); if(i===d.steps.length-1) go(0); $('#run').textContent='Pause';

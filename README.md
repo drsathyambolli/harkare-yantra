@@ -18,7 +18,7 @@ Open `index.html` in any modern browser. It is one file and needs no internet, s
 | Derive any other word | **Any word**, then type it in Devanagari or IAST |
 | Switch between Devanagari and IAST | **IAST** button |
 
-The board is laid out as the Aṣṭādhyāyī itself, eight adhyāyas by four pādas. The current sūtra glows, applied sūtras stay dimly lit, sūtras still to come show a coloured ring, and sūtras not needed are grey. A blocked sūtra is crossed out, for example 6.1.102 in रामौ.
+The board shows one tile with a bulb for every sūtra, in the order of the Aṣṭādhyāyī. The current sūtra glows, applied sūtras stay dimly lit, sūtras still to come are white tiles with a grey bulb, and sūtras not needed are faded. A blocked sūtra is crossed out, for example 6.1.102 in रामौ.
 
 ## What is inside
 
@@ -101,4 +101,4 @@ Bolli Sathyam. 2027. Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harka
 
 ## Licence
 
-Code and data: MIT, © 2026 Dr. Bolli Sathyam. The embedded fonts, Gentium Book Plus and Tiro Devanagari Sanskrit, are under the SIL Open Font License 1.1 (`src/fonts/`). The embedded engine, vidyut-prakriya, is MIT, © 2022 ambuda.org (`engine/LICENSE-vidyut.txt`).
+Code and data: MIT, © 2026 Dr. Bolli Sathyam. The embedded fonts, Noto Sans and Noto Sans Devanagari, are under the SIL Open Font License 1.1 (`src/fonts/`). The embedded engine, vidyut-prakriya, is MIT, © 2022 ambuda.org (`engine/LICENSE-vidyut.txt`).
