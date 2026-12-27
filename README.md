@@ -15,6 +15,7 @@ Open `index.html` in any modern browser. It is one file and needs no internet, s
 | Step through a form | ◀ ▶ or the arrow keys |
 | Play the whole prakriyā | **Run** or the space bar |
 | Go to the step where a sūtra fires | Press its bulb |
+| Derive another word | **Any word**, then type it in Devanagari, Telugu or IAST |
 | Switch between Devanagari and IAST | **IAST** button |
 
 The board shows one tile with a bulb for every sūtra, in the order of the Aṣṭādhyāyī. The current sūtra glows, applied sūtras stay dimly lit, sūtras still to come are white tiles with a grey bulb, and sūtras not needed are faded. A blocked sūtra is crossed out, for example 6.1.102 in रामौ.
@@ -32,9 +33,20 @@ Nine forms, 95 steps and 51 sūtras.
 | रामम्, रामेण | paradigm | 13 |
 | भवति | paradigm | 17 |
 
-The derivations are encoded by hand. The app does not choose the rules itself. The sūtra sequences of Harkare’s three forms follow Chapter 5.3 of Bolli Sathyam’s thesis (Osmania University).
+These nine derivations are encoded by hand. The sūtra sequences of Harkare’s three forms follow Chapter 5.3 of Bolli Sathyam’s thesis (Osmania University).
 
 Where a suffix is introduced, the app gives its page in Harkare’s *Pratyayakośa* (Hyderabad, 1983). Only page numbers are given: the text of the dictionary is still in copyright and is not included.
+
+## Any word
+
+Under **Any word**, the app derives other Sanskrit words. Type a finished word and choose one of the possible analyses, or build a form from a stem or root. These derivations are **not hand-made**: they come from [Prakriyā-Dīpikā](https://github.com/drsathyambolli/prakriya-dipika), a Pāṇinian engine by the same author, kept here as one file, `engine/prakriya-dipika.js`. It runs inside the page, so this also works offline.
+
+- It knows 266 roots and most of their causatives in laṭ, laṅ, loṭ, vidhiliṅ, luṭ, lṛṭ and lṛṅ, with one upasarga; eleven kṛt suffixes and lyap; and the common nouns, numerals and pronouns.
+- It does not make liṭ, luṅ or āśīrliṅ, compounds or taddhita suffixes.
+- It lists what grammar allows, not what the word means in a sentence. Type one word at a time, without sandhi with its neighbours.
+- The order of the rules may differ from the nine hand-made forms. No scholar has checked these derivations. Check a result before citing it.
+
+To update the engine, copy `prakriya-dipika.js` from its repository into `engine/` and run `python3 build.py`.
 
 ## Harkare’s machine in the sources
 

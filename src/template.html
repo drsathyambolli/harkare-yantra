@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harkare-Yantra</title>
 <meta name="description" content="A digital reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine, by Bolli Sathyam.">
-<!-- Built by build.py from src/ and data/. Edit those, not this file. Embedded fonts: Noto Sans and Noto Sans Devanagari, SIL Open Font License 1.1. -->
+<!-- Built by build.py from src/ and data/. Edit those, not this file. Embedded fonts: Noto Sans and Noto Sans Devanagari, SIL Open Font License 1.1. The engine under "Any word" is Prakriya-Dipika, (c) 2026 Dr. Bolli Sathyam, MIT licence. -->
 <style>__CSS__</style>
 </head>
 <body>
@@ -19,6 +19,27 @@
 <main>
  <section class="p" aria-labelledby="h-p">
   <h2 id="h-p">Prakriyā (derivation)</h2>
+  <p id="mode"><button type="button" data-m="nine" aria-pressed="true">Nine forms</button><button type="button" data-m="any" aria-pressed="false">Any word</button></p>
+  <div id="any" hidden>
+   <form id="ask"><label for="word">A Sanskrit word, in Devanagari or IAST</label><div class="row"><input id="word" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="गच्छन्ति"><button id="find" type="submit">Find</button></div></form>
+   <p id="say" role="status"></p>
+   <div id="found"></div><button id="more" type="button" hidden></button>
+   <details id="parts"><summary>Build a form from its parts</summary>
+    <form id="make">
+     <label>Kind<select id="mk"><option value="noun">Noun</option><option value="verb">Verb</option><option value="krt">Kṛdanta</option></select></label>
+     <label class="noun">Stem<input id="ms" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="राम"></label>
+     <label class="verb krt">Root<select id="mr"></select></label>
+     <label class="verb krt">Meaning<select id="ma"><option value="">simple</option><option value="1">causative</option></select></label>
+     <label class="verb krt">Upasarga<select id="mu"></select></label>
+     <label class="verb">Lakāra<select id="ml"></select></label><label class="verb">Prayoga<select id="mp"></select></label>
+     <label class="verb">Pada<select id="mq"></select></label>
+     <label class="verb">Person<select id="mo"></select></label>
+     <label class="krt">Suffix<select id="mx"></select></label>
+     <label class="noun krt">Gender<select id="mg"></select></label><label class="noun krt">Case<select id="mc"></select></label>
+     <label>Number<select id="mn"></select></label>
+     <button type="submit">Derive</button>
+    </form></details>
+  </div>
   <div id="play">
    <select id="form" aria-label="Form to derive"></select>
    <div class="ctl"><button id="first" type="button" aria-label="First step">⏮&#xFE0E;</button><button id="prev" type="button" aria-label="Previous step">◀&#xFE0E;</button><button id="next" type="button" aria-label="Next step">▶&#xFE0E;</button><button id="run" type="button">Run</button><span id="count"></span></div>
@@ -33,7 +54,7 @@
   <h2 id="h-b">Sūtra board</h2>
   <div id="board"></div>
   <ul class="legend">
-   <li><i style="--c:var(--s)"></i>saṃjñā</li><li><i style="--c:var(--a)"></i>adhikāra / paribhāṣā</li><li><i style="--c:var(--v)"></i>vidhi</li><li><i style="--c:var(--n)"></i>niṣedha</li><li><i class="blk"></i>blocked</li><li><i class="q" style="--c:var(--prakrti)"></i>prakṛti</li><li><i class="q" style="--c:var(--vikarana)"></i>vikaraṇa</li><li><i class="q" style="--c:var(--pratyaya)"></i>pratyaya</li><li><i class="q" style="--c:var(--adesa)"></i>ādeśa / āgama</li><li><i class="q" style="--c:var(--pada)"></i>it (struck through)</li>
+   <li><i style="--c:var(--s)"></i>saṃjñā</li><li><i style="--c:var(--a)"></i>adhikāra / paribhāṣā</li><li><i style="--c:var(--v)"></i>vidhi</li><li><i style="--c:var(--n)"></i>niṣedha</li><li id="ukey" hidden><i style="--c:var(--u)"></i>atideśa</li><li><i class="blk"></i>blocked</li><li><i class="q" style="--c:var(--prakrti)"></i>prakṛti</li><li><i class="q" style="--c:var(--vikarana)"></i>vikaraṇa</li><li><i class="q" style="--c:var(--pratyaya)"></i>pratyaya</li><li><i class="q" style="--c:var(--adesa)"></i>ādeśa / āgama</li><li><i class="q" style="--c:var(--pada)"></i>it (struck through)</li>
   </ul>
  </section>
 </main>
@@ -43,7 +64,12 @@
   <p>The front matter of the 2005 edition of <i>Prabhāvatīpradyumnam</i> has a photograph of Harkare with his machine, calls the scheme “Sanskrit Grammar Made Easy”, and lists these reports:</p>
   <ul><li><i>Bharat Vani</i>, Poona, 30 January 1965</li><li>Government of India News Reel No. 856, March 1965</li><li><i>Organiser</i>, Delhi, 19 May 1965</li><li><i>The Deccan Chronicle</i>, Hyderabad, 30 May 1965</li><li><i>The Hindu</i>, Madras, 29 August 1965</li><li><i>Veda Vani</i>, Banaras, vol. 19, no. 9, p. 7</li></ul></section>
  <section><h2>The nine forms</h2>
-  <p>Three of the nine forms come from Harkare’s Sanskrit poem <i>Prabhāvatī-Pradyumnam</i>; the other six are paradigm forms of <i>rāma</i> and <i>bhū</i>. All nine are encoded by hand; the app does not choose the rules itself. Where a suffix is introduced, its page in Harkare’s <i>Pratyayakośa</i> is given.</p></section>
+  <p>Three of the nine forms come from Harkare’s Sanskrit poem <i>Prabhāvatī-Pradyumnam</i>; the other six are paradigm forms of <i>rāma</i> and <i>bhū</i>. All nine are encoded by hand. Where a suffix is introduced, its page in Harkare’s <i>Pratyayakośa</i> is given.</p></section>
+ <section><h2>Any word</h2>
+  <p>These derivations are not hand-made. They come from <a href="https://github.com/drsathyambolli/prakriya-dipika">Prakriyā-Dīpikā</a>, a Pāṇinian engine by the same author, which runs here inside the page.</p>
+  <p>It knows __R__ roots and most of their causatives, in laṭ, laṅ, loṭ, vidhiliṅ, luṭ, lṛṭ and lṛṅ, with one upasarga; eleven kṛt suffixes and lyap; and the common nouns, numerals and pronouns.</p>
+  <p>It does not make liṭ, luṅ or āśīrliṅ, compounds or taddhita suffixes. It lists what grammar allows, not what the word means in a sentence, and a stem marked “if a stem” is not on its list of known stems. Type one word, without sandhi with its neighbours.</p>
+  <p>The order of the rules may differ from the nine hand-made forms. No scholar has checked these derivations; check a result before you cite it.</p></section>
  <section><h2>Using the machine</h2>
   <p>Step with ◀&#xFE0E; ▶&#xFE0E; or the arrow keys, or press Run or the space bar. Press a lit bulb to go to the step where that sūtra fires.</p></section>
  <section><h2>Adding a form</h2>
@@ -55,12 +81,16 @@
   <p>Bolli Sathyam. 2025. <i>Prabhāvatī-Pradyumnam of Gunderao Harkare: A Study</i>. Ph.D. thesis, Osmania University, Hyderabad.</p></section>
  <section><h2>To cite</h2>
   <p>Bolli Sathyam. 2027. Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine. Demonstration, 9th International Sanskrit Computational Linguistics Symposium, Pune.</p>
-  <p>Version 1.1, December 2026. Open source, MIT licence. Companion: <a href="https://drsathyambolli.github.io/pingala-shodhana/">Piṅgala-Śodhana</a>, for Sanskrit metre.</p></section>
+  <p>For a derivation made under “Any word”, cite Prakriyā-Dīpikā as well.</p>
+  <p>Version 1.2, December 2026. Open source, MIT licence. Companion: <a href="https://drsathyambolli.github.io/pingala-shodhana/">Piṅgala-Śodhana</a>, for Sanskrit metre.</p></section>
 </div>
 </div>
 <script type="application/json" id="sutras">__SUTRAS__</script>
 <script type="application/json" id="derivations">__DERIVATIONS__</script>
 <script>__ENGINE__</script>
+<script>__WORDS__</script>
+<script>__PRAKRIYA__</script>
 <script>__APP__</script>
+<script>__ANY__</script>
 </body>
 </html>
