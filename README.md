@@ -8,7 +8,7 @@ Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, buil
 
 ## Use it
 
-Open `index.html` in any modern browser. It is one file and needs no internet, so it works on a classroom projector or a phone.
+Open `index.html` in any modern browser. It is one file and needs no internet, so it works on a classroom projector or a phone. Under **Any word** it needs Chrome or Edge 103, Safari 16.4, Firefox 113 or later.
 
 | To | Do this |
 |---|---|

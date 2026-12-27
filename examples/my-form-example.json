@@ -1,0 +1,23 @@
+{
+  "id": "ramam-example",
+  "form": "रामम्",
+  "source": "example of an added form",
+  "meaning": "Rāma (object)",
+  "steps": [
+    {
+      "s": "1.2.45",
+      "w": "राम{prakrti}",
+      "g": "rāma is a prātipadika."
+    },
+    {
+      "s": "4.1.2",
+      "w": "राम{prakrti} + अम्{pratyaya}",
+      "g": "The second-case singular ending is am."
+    },
+    {
+      "s": "6.1.107",
+      "w": "रामम्{rupa}",
+      "g": "The earlier vowel alone replaces both."
+    }
+  ]
+}
