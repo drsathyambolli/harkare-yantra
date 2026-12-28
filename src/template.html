@@ -51,8 +51,9 @@
   <ol id="log" aria-label="Steps so far"></ol>
  </section>
  <section class="p" aria-labelledby="h-b">
-  <h2 id="h-b">Sūtra board</h2>
+  <div class="bh"><h2 id="h-b">Sūtra board</h2><p id="view"><button type="button" data-v="list" aria-pressed="true">Sūtra list</button><button type="button" data-v="own" aria-pressed="false">Harkare’s layout</button></p></div>
   <div id="board"></div>
+  <div id="mbox" hidden tabindex="0" role="group" aria-label="Harkare’s layout"><div id="machine"></div></div>
   <ul class="legend">
    <li><i style="--c:var(--s)"></i>saṃjñā</li><li><i style="--c:var(--a)"></i>adhikāra / paribhāṣā</li><li><i style="--c:var(--v)"></i>vidhi</li><li><i style="--c:var(--n)"></i>niṣedha</li><li id="ukey" hidden><i style="--c:var(--u)"></i>atideśa</li><li><i class="blk"></i>blocked</li><li><i class="q" style="--c:var(--prakrti)"></i>prakṛti</li><li><i class="q" style="--c:var(--vikarana)"></i>vikaraṇa</li><li><i class="q" style="--c:var(--pratyaya)"></i>pratyaya</li><li><i class="q" style="--c:var(--adesa)"></i>ādeśa / āgama</li><li><i class="q" style="--c:var(--pada)"></i>it (struck through)</li>
   </ul>
@@ -62,6 +63,7 @@
  <section><h2>The machine</h2>
   <p>Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, built a machine to teach the <i>Aṣṭādhyāyī</i> with coloured bulbs. This is a simulation in the spirit of his design, not a copy of the original hardware.</p>
   <p>The machine itself was shown at the International Sanskrit Computational Linguistics Symposium in Hyderabad in 2009. Gérard Huet showed photographs of it in a <a href="https://www.youtube.com/watch?v=bxkp_fuZkks">lecture</a> at the University of Hyderabad in 2019, and called it a partial prototype, left incomplete for want of funds. In his photograph the panels are labelled for the eight adhyāyas and their pādas, beside the words <i>saṃjñā</i>, <i>prakṛti</i>, <i>pratyayāḥ</i> and <i>prakriyā</i>. The board here follows the same order. Its colours are our own.</p>
+  <p><b>Harkare’s layout</b>, above the board, arranges the same bulbs as in that photograph: <i>prakriyā</i> (adhyāyas 6 to 8) above, <i>pratyayāḥ</i> (3 to 5) in the middle, <i>prakṛti</i> (2) and <i>saṃjñā</i> (1) below. On the machine, steps go down after 8.1, under chalk letters that seem to read <i>pūrvatrāsiddham</i> (8.2.1). We take them to be the tripādī, 8.2 to 8.4, where a later rule does not exist for an earlier one. The dial has the words <i>sup</i>, <i>tiṅ</i>, <i>kṛt</i> and <i>taddhita</i>, and others that cannot be read. How the steps and the dial were used is our guess.</p>
   <p>The front matter of the 2005 edition of <i>Prabhāvatīpradyumnam</i> has a photograph of Harkare with his machine, calls the scheme “Sanskrit Grammar Made Easy”, and lists these reports:</p>
   <ul><li><i>Bharat Vani</i>, Poona, 30 January 1965</li><li>Government of India News Reel No. 856, March 1965</li><li><i>Organiser</i>, Delhi, 19 May 1965</li><li><i>The Deccan Chronicle</i>, Hyderabad, 30 May 1965</li><li><i>The Hindu</i>, Madras, 29 August 1965</li><li><i>Veda Vani</i>, Banaras, vol. 19, no. 9, p. 7</li></ul></section>
  <section><h2>The nine forms</h2>
@@ -84,7 +86,7 @@
  <section><h2>To cite</h2>
   <p>Bolli Sathyam. 2027. Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine. Demonstration, 9th International Sanskrit Computational Linguistics Symposium, Pune.</p>
   <p>For a derivation made under “Any word”, cite Prakriyā-Dīpikā as well.</p>
-  <p>Version 1.3, December 2026. Open source, MIT licence. Companion: <a href="https://drsathyambolli.github.io/pingala-shodhana/">Piṅgala-Śodhana</a>, for Sanskrit metre.</p></section>
+  <p>Version 1.4, December 2026. Open source, MIT licence. Companion: <a href="https://drsathyambolli.github.io/pingala-shodhana/">Piṅgala-Śodhana</a>, for Sanskrit metre.</p></section>
 </div>
 </div>
 <script type="application/json" id="sutras">__SUTRAS__</script>
@@ -92,6 +94,7 @@
 <script>__ENGINE__</script>
 <script>__WORDS__</script>
 <script>__PRAKRIYA__</script>
+<script>__MACHINE__</script>
 <script>__APP__</script>
 <script>__ANY__</script>
 </body>

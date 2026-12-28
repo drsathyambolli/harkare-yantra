@@ -19,7 +19,7 @@ for k, v in {
     "__CSS__": rd("src/style.css").replace("__FONTS__", "\n".join(fonts)),
     "__SUTRAS__": js("data/sutras.json"), "__DERIVATIONS__": js("data/derivations.json"),
     "__R__": str(roots), "__ENGINE__": rd("src/engine.js"), "__PRAKRIYA__": engine, "__WORDS__": rd("src/words.js"),
-    "__APP__": rd("src/app.js"), "__ANY__": rd("src/any.js")}.items():
+    "__MACHINE__": rd("src/machine.js"), "__APP__": rd("src/app.js"), "__ANY__": rd("src/any.js")}.items():
     html = html.replace(k, v)
 (R / "index.html").write_text(html, encoding="utf-8", newline="\n")
 print("index.html", len(html) // 1024, "KB")

@@ -16,6 +16,7 @@ Open `index.html` in any modern browser. It is one file and needs no internet, s
 | Play the whole prakriyā | **Run** or the space bar |
 | Go to the step where a sūtra fires | Press its bulb |
 | Derive another word | **Any word**, then type it in Devanagari, Telugu or IAST |
+| See the bulbs as on Harkare’s machine | **Harkare’s layout**, above the board |
 | Switch between Devanagari and IAST | **IAST** button |
 
 The board shows one tile with a bulb for every sūtra, in the order of the Aṣṭādhyāyī. The current sūtra glows, applied sūtras stay dimly lit, sūtras still to come are white tiles with a grey bulb, and sūtras not needed are faded. A blocked sūtra is crossed out, for example 6.1.102 in रामौ.
@@ -51,6 +52,8 @@ To update the engine, copy `prakriya-dipika.js` from its repository into `engine
 ## Harkare’s machine in the sources
 
 The machine was shown at the International Sanskrit Computational Linguistics Symposium in Hyderabad in 2009. Gérard Huet showed photographs of it in his [Distinguished Lecture](https://www.youtube.com/watch?v=bxkp_fuZkks) at the University of Hyderabad on 7 November 2019, and called it a partial prototype, left incomplete for want of funds. In his photograph the panels are labelled for the eight adhyāyas and their pādas, beside the words *saṃjñā*, *prakṛti*, *pratyayāḥ* and *prakriyā*. The board in this app follows the same order; its colours are our own.
+
+**Harkare’s layout**, above the board, arranges the bulbs as in that photograph: one panel for each pāda, with adhyāyas 6 to 8 above, 3 to 5 in the middle, and 2 and 1 below. On the machine, steps go down after 8.1, under chalk letters that seem to read *pūrvatrāsiddham*; we take them to be the tripādī (8.2 to 8.4). The dial has the words *sup*, *tiṅ*, *kṛt* and *taddhita*, and others that cannot be read. How the steps and the dial were used is our guess. The drawing is new; the photograph is not reproduced.
 
 The front matter of *Prabhāvatīpradyumnam* (2nd ed., Hyderabad, 2005) has a photograph of Harkare with his machine, calls the scheme “Sanskrit Grammar Made Easy”, and lists these reports:
 

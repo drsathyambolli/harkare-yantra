@@ -54,6 +54,24 @@ s{color:var(--faint);text-decoration-color:var(--v);text-decoration-thickness:2p
 .bulb.blocked{border:1px dashed var(--n)}.bulb.blocked .l{border-color:var(--n)}.bulb.blocked .l::after{content:"";position:absolute;left:-4px;right:-4px;top:7px;height:3px;background:var(--n);transform:rotate(-45deg)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:-1px}.legend i.q{border-radius:3px}.legend .blk{background:none;border:2px dashed var(--n)}
+/* Harkare's own layout */
+.bh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:10px}.bh h2{font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0}
+#view{display:flex;margin:0}#view button{background:var(--btn);border:1px solid var(--line);min-height:36px;padding:0 12px;color:var(--mute);font-size:14px}#view button:first-child{border-radius:7px 0 0 7px}#view button:last-child{border-radius:0 7px 7px 0;margin-left:-1px}#view [aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--s)}
+#mbox{overflow-x:auto;position:relative}
+#machine{--w:#6d4a36;--w2:#8a5f45;--on:#f6efe6;--glass:#e4e6e8;display:grid;grid-template-columns:30px repeat(12,minmax(46px,1fr));grid-template-rows:auto auto minmax(120px,auto) auto auto minmax(96px,auto) auto minmax(70px,auto) auto minmax(110px,auto);gap:3px;background:var(--w);border:7px solid var(--w);border-radius:6px;min-width:620px;color:var(--ink)}
+[data-theme=dark] #machine{--w:#4a3226;--w2:#614334;--glass:#2b3037}
+#machine .ad{color:var(--on);text-align:center;font-weight:700;font-size:14px;line-height:1.5}#machine .band{background:#fff;color:#1f3f9a;text-align:center;font-size:15px;line-height:1.6;border-radius:2px;white-space:nowrap}[data-theme=dark] #machine .band{background:#d9dce2}
+#machine .side{background:#2b211c;color:#cfc4ba;display:flex;align-items:center;justify-content:center;border-radius:2px;overflow:hidden}#machine .side .v{writing-mode:vertical-rl;transform:rotate(180deg);font-size:15px;white-space:nowrap;line-height:1.7}#machine [data-side='1'],#machine [data-side='2']{background:#cbbda2;color:#2b211c}#machine .side.lit{background:#fff3cf;color:#2b211c;font-weight:700}
+.pada{background:var(--glass);border-radius:2px;padding:2px 3px 6px;transition:background .25s}.pada.lit{background:#fff0bd;box-shadow:0 0 12px 2px #ffd968}[data-theme=dark] .pada.lit{background:#5d5020;box-shadow:0 0 12px 2px #a88a2c}
+.ph{text-align:center;line-height:1.3;min-height:33px}.ph b{display:block;font-size:12px;color:var(--mute)}.ph small{display:block;font-size:11.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+.lamps{display:grid;gap:1px;justify-content:center}.lamp{--c:var(--v);display:flex;align-items:center;gap:4px;border:0;background:none;padding:0;min-height:18px;border-radius:4px}.lamp b{font-size:12.5px;font-weight:400;font-variant-numeric:tabular-nums;line-height:1.2}
+.lamp .l{flex:none;width:12px;height:12px;border-radius:50%;border:1px solid var(--faint);background:var(--card);position:relative}.lamp.off{opacity:.4}.lamp.wait .l{background:color-mix(in srgb,var(--faint) 45%,var(--card))}
+.lamp.done .l{background:color-mix(in srgb,var(--c) 60%,var(--card));border-color:transparent}.lamp.now b{font-weight:700}.lamp.now .l{background:var(--c);border:2px solid var(--ink);box-shadow:0 0 9px 4px color-mix(in srgb,var(--c) 60%,transparent)}
+.lamp.blocked .l{border:1px solid var(--n)}.lamp.blocked .l::after{content:"";position:absolute;left:-4px;right:-4px;top:4px;height:3px;background:var(--n);transform:rotate(-45deg)}
+.stair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;align-content:start;background:var(--w2)}.stair .sh{grid-column:1/-1;color:var(--on);text-align:center;font-size:14px;line-height:1.6;white-space:nowrap;overflow:hidden}.stair .pada{border-top:4px solid #2b211c;align-self:start;min-height:66px}.stair .ph{min-height:18px}.stair .st3{margin-top:22px}.stair .st4{margin-top:44px}
+.wood{background:var(--w2);color:var(--on);border-radius:2px;display:flex;align-items:center;justify-content:center}.cap p{margin:0;padding:10px 12px;font-size:13px;line-height:1.5}
+.dial{position:relative;width:128px;height:128px}.dial span{position:absolute;font-size:15px;line-height:1.5;opacity:.75;white-space:nowrap}.dial .on{opacity:1;font-weight:700;color:#ffe9a8}.dial .d0{left:66px;top:2px}.dial .d1{left:92px;top:28px}.dial .d2{left:98px;top:56px}.dial .d3{left:84px;top:86px}
+.knob{position:absolute;left:34px;top:40px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#f3ddcc 0 55%,#b9a593 100%);border:3px solid #2b211c;transition:transform .3s}.knob::after{content:"";position:absolute;left:18px;top:-12px;width:4px;height:20px;background:#fff;border-radius:2px}.k0{transform:rotate(28deg)}.k1{transform:rotate(62deg)}.k2{transform:rotate(92deg)}.k3{transform:rotate(125deg)}
 /* Any word */
 #any{margin-bottom:12px}#ask label{color:var(--mute);display:block;margin-bottom:4px}#ask .row{display:flex;gap:9px}#any input{background:var(--card);width:100%}#any select{width:100%}#ask input{flex:1;font-size:19px}#any input::placeholder{color:var(--faint);opacity:1}
 #any [type=submit]{padding:0 18px;font-weight:700}#say{color:var(--mute);margin:8px 0;font-size:14px}#say:empty{display:none}
@@ -66,7 +84,7 @@ s{color:var(--faint);text-decoration-color:var(--v);text-decoration-thickness:2p
 @media(min-width:1200px){#board{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:940px){main{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}header{padding:12px 14px}h1{font-size:20px}.by{margin-left:0!important}.tools{width:100%}.notes{padding:0 12px 24px}.p{padding:12px}
 #play{position:sticky;top:0;z-index:2;background:var(--panel);padding-block:6px;margin-block:-6px}#play .ctl{flex:1 1 100%}.slot b{font-size:27px}.latin .slot b{font-size:21px}.slot{padding:0 9px 4px}#board{gap:7px}#make{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.slow{transition:none}}
+@media(prefers-reduced-motion:reduce){.slow,.pada,.knob{transition:none}}
 </style>
 </head>
 <body>
@@ -112,8 +130,9 @@ s{color:var(--faint);text-decoration-color:var(--v);text-decoration-thickness:2p
   <ol id="log" aria-label="Steps so far"></ol>
  </section>
  <section class="p" aria-labelledby="h-b">
-  <h2 id="h-b">Sūtra board</h2>
+  <div class="bh"><h2 id="h-b">Sūtra board</h2><p id="view"><button type="button" data-v="list" aria-pressed="true">Sūtra list</button><button type="button" data-v="own" aria-pressed="false">Harkare’s layout</button></p></div>
   <div id="board"></div>
+  <div id="mbox" hidden tabindex="0" role="group" aria-label="Harkare’s layout"><div id="machine"></div></div>
   <ul class="legend">
    <li><i style="--c:var(--s)"></i>saṃjñā</li><li><i style="--c:var(--a)"></i>adhikāra / paribhāṣā</li><li><i style="--c:var(--v)"></i>vidhi</li><li><i style="--c:var(--n)"></i>niṣedha</li><li id="ukey" hidden><i style="--c:var(--u)"></i>atideśa</li><li><i class="blk"></i>blocked</li><li><i class="q" style="--c:var(--prakrti)"></i>prakṛti</li><li><i class="q" style="--c:var(--vikarana)"></i>vikaraṇa</li><li><i class="q" style="--c:var(--pratyaya)"></i>pratyaya</li><li><i class="q" style="--c:var(--adesa)"></i>ādeśa / āgama</li><li><i class="q" style="--c:var(--pada)"></i>it (struck through)</li>
   </ul>
@@ -123,6 +142,7 @@ s{color:var(--faint);text-decoration-color:var(--v);text-decoration-thickness:2p
  <section><h2>The machine</h2>
   <p>Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, built a machine to teach the <i>Aṣṭādhyāyī</i> with coloured bulbs. This is a simulation in the spirit of his design, not a copy of the original hardware.</p>
   <p>The machine itself was shown at the International Sanskrit Computational Linguistics Symposium in Hyderabad in 2009. Gérard Huet showed photographs of it in a <a href="https://www.youtube.com/watch?v=bxkp_fuZkks">lecture</a> at the University of Hyderabad in 2019, and called it a partial prototype, left incomplete for want of funds. In his photograph the panels are labelled for the eight adhyāyas and their pādas, beside the words <i>saṃjñā</i>, <i>prakṛti</i>, <i>pratyayāḥ</i> and <i>prakriyā</i>. The board here follows the same order. Its colours are our own.</p>
+  <p><b>Harkare’s layout</b>, above the board, arranges the same bulbs as in that photograph: <i>prakriyā</i> (adhyāyas 6 to 8) above, <i>pratyayāḥ</i> (3 to 5) in the middle, <i>prakṛti</i> (2) and <i>saṃjñā</i> (1) below. On the machine, steps go down after 8.1, under chalk letters that seem to read <i>pūrvatrāsiddham</i> (8.2.1). We take them to be the tripādī, 8.2 to 8.4, where a later rule does not exist for an earlier one. The dial has the words <i>sup</i>, <i>tiṅ</i>, <i>kṛt</i> and <i>taddhita</i>, and others that cannot be read. How the steps and the dial were used is our guess.</p>
   <p>The front matter of the 2005 edition of <i>Prabhāvatīpradyumnam</i> has a photograph of Harkare with his machine, calls the scheme “Sanskrit Grammar Made Easy”, and lists these reports:</p>
   <ul><li><i>Bharat Vani</i>, Poona, 30 January 1965</li><li>Government of India News Reel No. 856, March 1965</li><li><i>Organiser</i>, Delhi, 19 May 1965</li><li><i>The Deccan Chronicle</i>, Hyderabad, 30 May 1965</li><li><i>The Hindu</i>, Madras, 29 August 1965</li><li><i>Veda Vani</i>, Banaras, vol. 19, no. 9, p. 7</li></ul></section>
  <section><h2>The nine forms</h2>
@@ -145,7 +165,7 @@ s{color:var(--faint);text-decoration-color:var(--v);text-decoration-thickness:2p
  <section><h2>To cite</h2>
   <p>Bolli Sathyam. 2027. Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine. Demonstration, 9th International Sanskrit Computational Linguistics Symposium, Pune.</p>
   <p>For a derivation made under “Any word”, cite Prakriyā-Dīpikā as well.</p>
-  <p>Version 1.3, December 2026. Open source, MIT licence. Companion: <a href="https://drsathyambolli.github.io/pingala-shodhana/">Piṅgala-Śodhana</a>, for Sanskrit metre.</p></section>
+  <p>Version 1.4, December 2026. Open source, MIT licence. Companion: <a href="https://drsathyambolli.github.io/pingala-shodhana/">Piṅgala-Śodhana</a>, for Sanskrit metre.</p></section>
 </div>
 </div>
 <script type="application/json" id="sutras">{"1.1.38":["तद्धितश्चासर्वविभक्तिः","s","A taddhita formation that does not take every case ending is an avyaya."],"1.1.39":["कृन्मेजन्तः","s","A kṛt formation ending in m or in e, o, ai, au is an avyaya."],"1.2.45":["अर्थवदधातुरप्रत्ययः प्रातिपदिकम्","s","A meaningful form that is neither a root nor an affix is a prātipadika (nominal stem)."],"1.2.46":["कृत्तद्धितसमासाश्च","s","Forms ending in kṛt or taddhita affixes, and compounds, are also prātipadika."],"1.3.1":["भूवादयो धातवः","s","bhū and the rest are called dhātu (root)."],"1.3.2":["उपदेशेऽजनुनासिक इत्","s","A nasalised vowel in the original statement is an it-marker."],"1.3.3":["हलन्त्यम्","s","A final consonant in the original statement is an it-marker."],"1.3.4":["न विभक्तौ तुस्माः","n","In a vibhakti, a final t-class consonant, s or m is not an it-marker."],"1.3.7":["चुटू","s","An initial c-class or ṭ-class consonant of an affix is an it-marker."],"1.3.8":["लशक्वतद्धिते","s","An initial l, ś or k-class consonant of an affix, except a taddhita, is an it-marker."],"1.3.9":["तस्य लोपः","v","The it-marker is elided."],"1.3.78":["शेषात् कर्तरि परस्मैपदम्","v","After the remaining roots, parasmaipada endings are used for the agent."],"1.4.14":["सुप्तिङन्तं पदम्","s","A form ending in a sup or tiṅ ending is a pada (word)."],"1.4.21":["बहुषु बहुवचनम्","v","The plural is used for many."],"1.4.22":["द्व्येकयोर्द्विवचनैकवचने","v","The dual is used for two and the singular for one."],"1.4.108":["शेषे प्रथमः","v","In the remaining cases the third person (prathama) is used."],"2.3.2":["कर्मणि द्वितीया","v","The second case is used for the object."],"2.3.18":["कर्तृकरणयोस्तृतीया","v","The third case is used for the agent and the instrument."],"2.3.46":["प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा","v","The first case is used when only the stem meaning, gender, measure or number is expressed."],"2.4.71":["सुपो धातुप्रातिपदिकयोः","v","A case ending inside a dhātu or prātipadika is dropped."],"3.1.1":["प्रत्ययः","a","Heading: what follows is called an affix (pratyaya)."],"3.1.68":["कर्तरि शप्","v","śap is added before a sārvadhātuka affix that expresses the agent."],"3.2.123":["वर्तमाने लट्","v","laṭ is used for the present."],"3.4.22":["आभीक्ष्ण्ये णमुल् च","v","ṇamul (or ktvā) is added when the action is repeated."],"3.4.77":["लस्य","a","Heading: what follows replaces the l of laṭ and the others."],"3.4.78":["तिप्तस्झिसिप्थस्थमिब्वस्मस्ताताञ्झथासाथाम्ध्वमिड्वहिमहिङ्","v","The eighteen personal endings that replace l."],"3.4.113":["तिङ्शित्सार्वधातुकम्","s","tiṅ endings and affixes marked with ś are sārvadhātuka."],"4.1.1":["ङ्याप्प्रातिपदिकात्","a","Heading: what follows is added after a feminine in ṅī or āp, or after a prātipadika."],"4.1.2":["स्वौजसमौट्छष्टाभ्याम्भिस्ङेभ्याम्भ्यस्ङसिभ्याम्भ्यस्ङसोसाम्ङ्योस्सुप्","v","The twenty-one case endings (sup)."],"4.2.104":["अव्ययात्त्यप्","v","tyap is added after an avyaya."],"4.4.104":["पथ्यतिथिवसतिस्वपतेर्ढञ्","v","ḍhañ is added after pathin, atithi, vasati and svapati in the sense ‘good at that’."],"5.3.10":["सप्तम्यास्त्रल्","v","tral is added after a pronoun ending in the seventh case."],"6.1.45":["आदेच उपदेशेऽशिति","v","A root ending in e, o, ai or au takes ā, except before an affix marked with ś."],"6.1.78":["एचोऽयवायावः","v","e, o, ai, au become ay, av, āy, āv before a vowel."],"6.1.87":["आद्गुणः","v","a or ā and a following vowel are together replaced by guṇa."],"6.1.88":["वृद्धिरेचि","v","a or ā and a following e, o, ai or au are together replaced by vṛddhi."],"6.1.102":["प्रथमयोः पूर्वसवर्णः","v","Before a vowel of the first or second case, both vowels are replaced by the long form of the first."],"6.1.104":["नादिचि","n","Not after a or ā when a vowel other than a (ic) follows."],"6.1.107":["अमि पूर्वः","v","Before the a of am, the earlier vowel alone replaces both."],"6.4.148":["यस्येति च","v","A final i or a of a bha stem is dropped before ī or a taddhita."],"7.1.2":["आयनेयीनीयियः फढखछघां प्रत्ययादीनाम्","v","Initial ph, ḍh, kh, ch, gh of an affix become āyan, ey, īn, īy, iy."],"7.1.12":["टाङसिङसामिनात्स्याः","v","After a stem in a, ṭā, ṅasi, ṅas become ina, āt, sya."],"7.2.104":["कु तिहोः","v","kim becomes ku before a vibhakti beginning with t or h."],"7.2.117":["तद्धितेष्वचामादेः","v","Before a taddhita marked with ñ or ṇ, the first vowel takes vṛddhi."],"7.3.33":["आतो युक् चिण्कृतोः","v","A stem in ā takes the augment yuk before ciṇ and before a kṛt affix marked with ñ or ṇ."],"7.3.84":["सार्वधातुकार्धधातुकयोः","v","A final ik vowel of the stem takes guṇa before sārvadhātuka and ārdhadhātuka affixes."],"8.1.4":["नित्यवीप्सयोः","v","A word is doubled to express repetition or distribution."],"8.2.66":["ससजुषो रुः","v","The final s of a pada, and of sajuṣ, becomes ru."],"8.3.15":["खरवसानयोर्विसर्जनीयः","v","The final r of a pada becomes visarga before khar or in a pause."],"8.3.23":["मोऽनुस्वारः","v","The final m of a pada becomes anusvāra before a consonant."],"8.4.2":["अट्कुप्वाङ्नुम्व्यवायेऽपि","v","n becomes ṇ after r or ṣ even when vowels, h, y, v, r, k-class, p-class, āṅ or num intervene."]}</script>
@@ -1428,6 +1448,43 @@ const api={derive,forms,find,prepare,join,scan:M.scan,convert:T.convert,scripts:
 if(node) module.exports=api; else root.PD=api;
 })(typeof self!=='undefined'?self:globalThis);
 </script>
+<script>// Harkare's own layout, drawn after the photograph in Huet's lecture of 2019:
+// adhyāyas 6-8 above, 3-5 in the middle, 2 and 1 below, one panel for each pāda, and steps going down for 8.2-8.4.
+(function(root){
+const ROMAN=['','I','II','III','IV','V','VI','VII','VIII'];
+const TOPIC={'6.1':'अभ्यासः','6.3':'समासः','7.1':'आदेशः','7.3':'आगमः','3.4':'तिङ्','4.1':'सुप्, स्त्री','2.1':'समासः','2.3':'कारकम्','1.4':'कारकम्'};
+const DIAL=[['sup','सुप्'],['tin','तिङ्'],['krt','कृत्'],['tad','तद्धित']];
+// [adhyāya, grid row of its name, first pāda column]
+const BLOCK=[[6,1,2],[7,1,6],[8,1,10],[3,4,2],[4,4,6],[5,4,10],[2,7,6],[1,9,6]];
+// The kind of ending a derivation is about, for the dial
+function kind(d){ const has=r=>d.steps.some(s=>r.test(s.s)); return has(/^(4\.[234]|5\.)/)?'tad':has(/^3\.4\.(77|78)$/)?'tin':has(/^3\.(1\.(9[1-9]|1\d\d)|[23]\.\d+|4\.([1-6]?\d|7[0-6]))$/)?'krt':'sup'; }
+// make(id) gives the lamp for one sūtra; el and skt are the page's own helpers
+function build(box,ids,d,make,el,skt){
+  box.textContent='';
+  const put=(e,row,col,span=1,rows=1)=>{ e.style.gridArea=`${row} / ${col} / span ${rows} / span ${span}`; box.append(e); return e; };
+  const side=(dev,en,row,col,rows,key)=>{ const e=el('div','side'); e.dataset.side=key; const t=el('span','v'); t.append(skt(el('span'),dev)); if(en) t.append(' '+en); e.append(t); put(e,row,col,1,rows); };
+  side('प्रक्रिया','',1,1,3,'678'); side('प्रत्ययाः','',4,1,3,'345'); side('प्रकृतिः','STEM',7,5,2,'2'); side('संज्ञा','TERM',9,5,2,'1');
+  const band=(t,row,col,span)=>put(skt(el('div','band'),t),row,col,span);
+  band('अङ्गाधिकारः',2,5,5); band('पदाधिकारः',2,10,4); band('कृत्',5,2,4); band('तद्धितः',5,6,8);
+  const pada=(a,p)=>{ const k=`${a}.${p}`, e=el('div','pada'); e.dataset.pada=k; const h=el('div','ph'); h.append(el('b','',String(p))); if(TOPIC[k]) h.append(skt(el('small'),TOPIC[k])); e.append(h);
+    const l=el('div','lamps'); ids.filter(id=>id.startsWith(k+'.')).forEach(id=>l.append(make(id))); e.append(l); return e; };
+  for(const [a,row,col] of BLOCK){
+    put(el('div','ad',ROMAN[a]),row,col,4);
+    const at=row+(row<7?2:1);
+    if(a!==8){ for(let p=1;p<=4;p++) put(pada(a,p),at,col+p-1); continue; }
+    put(pada(8,1),at,col);
+    const st=el('div','stair'); st.append(skt(el('div','sh'),'पूर्वत्रासिद्धम्')); for(let p=2;p<=4;p++){ const e=pada(8,p); e.classList.add('st'+p); st.append(e); } put(st,at,col+1,3);
+  }
+  const w=el('div','wood dialbox'), dial=el('div','dial'), k=kind(d); DIAL.forEach(([id,t],n)=>{ const e=skt(el('span','d'+n+(id===k?' on':'')),t); dial.append(e); });
+  const knob=el('i','knob k'+DIAL.findIndex(x=>x[0]===k)); dial.append(knob); w.append(dial); put(w,7,1,4,4);
+  const n=el('div','wood cap'); n.append(el('p','','Drawn after the photograph in Gérard Huet’s lecture, 2019. One panel for each pāda. The dial shows the kind of ending, which is our guess.')); put(n,7,10,4,4);
+}
+// Lights the panel and the side label of the sūtra at work
+function light(box,id){ const [a,p]=id.split('.'); box.querySelectorAll('.pada').forEach(e=>e.classList.toggle('lit',e.dataset.pada===`${a}.${p}`)); box.querySelectorAll('.side').forEach(e=>e.classList.toggle('lit',e.dataset.side.includes(a)));
+  const s=box.parentElement, e=box.querySelector('.lit.pada'); if(e&&s&&s.scrollWidth>s.clientWidth) s.scrollLeft=e.offsetLeft-s.clientWidth/2; }
+const api={kind,build,light,BLOCK}; if(typeof module!=='undefined'&&module.exports) module.exports=api; else root.HM=api;
+})(typeof window!=='undefined'?window:globalThis);
+</script>
 <script>(function(){
 const $=s=>document.querySelector(s), H=window.HY;
 const S=JSON.parse($('#sutras').textContent), D=JSON.parse($('#derivations').textContent);
@@ -1448,12 +1505,18 @@ function menu(){
   }
   const was=f.dataset.v; f.value=d.engine?was||D[1].id:d.id; f.dataset.v=f.value;
 }
-const bulbEls={};
+const bulbEls={}; let own=false;   // own: Harkare's own layout in place of the list of tiles
+function lamp(id){
+  const x=about(id), e=el('button'); e.type='button'; e.dataset.k='lamp'; e.style.setProperty('--c',`var(--${x[1]})`);
+  e.title=`${id} ${H.iast(x[0])} (${TYPE[x[1]]})${x[2]&&': '+x[2]}`; e.setAttribute('aria-label',`${id} ${x[0]}`);
+  e.append(el('span','l slow'),el('b','',id.split('.')[2])); e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}}; return bulbEls[id]=e;
+}
 function board(){
-  const b=$('#board'); b.textContent='';
+  const b=$('#board'); b.textContent=''; b.hidden=own; $('#mbox').hidden=!own;
   for(const k in bulbEls) delete bulbEls[k];
+  if(own) return window.HM.build($('#machine'),ORDER,d,lamp,el,skt);
   for(const id of ORDER){
-    const x=about(id), e=el('button'), t=el('span','x'); e.type='button'; e.style.setProperty('--c',`var(--${x[1]})`);
+    const x=about(id), e=el('button'), t=el('span','x'); e.type='button'; e.dataset.k='bulb'; e.style.setProperty('--c',`var(--${x[1]})`);
     e.title=`${id} ${H.iast(x[0])} (${TYPE[x[1]]})${x[2]&&': '+x[2]}`;
     t.append(el('b','',id),skt(el('span'),x[0])); e.append(el('span','l slow'),t);
     e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}}; b.append(e); bulbEls[id]=e;
@@ -1476,7 +1539,8 @@ function go(k){
   const h=el('h3'); h.append(el('b','',s.s),skt(el('span'),info[0])); r.append(h,el('p','',s.g||''),info[2]?el('p','en',`${TYPE[info[1]]}: ${info[2]}`):'');
   if(Array.isArray(s.k)){const k=el('p','en'); k.append(skt(el('span'),String(s.k[0])),` in Harkare’s Pratyayakośa: p. ${s.k[1]}`); r.append(k);}
   const state=H.bulbs(ORDER,d,i);
-  for(const id of ORDER){ const e=bulbEls[id]; e.className='bulb slow '+state[id]; e.disabled=H.jump(d,id,i)<0; }
+  for(const id of ORDER){ const e=bulbEls[id]; e.className=e.dataset.k+' slow '+state[id]; e.disabled=H.jump(d,id,i)<0; }
+  if(own) window.HM.light($('#machine'),s.s);
   $('#count').textContent=`step ${i+1} / ${d.steps.length}`;
   $('#first').disabled=$('#prev').disabled=i===0; $('#next').disabled=i===d.steps.length-1;
   $('#src').textContent=d.engine?d.source:[d.group==='Harkare'?'Harkare, '+d.source:d.source,d.meaning].filter(Boolean).join(': ');
@@ -1490,6 +1554,7 @@ function run(){ if(timer) return stop(); if(i===d.steps.length-1) go(0); $('#run
 function show(x,at=0){ stop(); d=x; ORDER=x.extra?[...new Set([...BASE,...x.steps.map(s=>s.s).filter(s=>/^\d\.\d\.\d+$/.test(s))])].sort(H.cmp):BASE; $('#ukey').hidden=!x.extra; board(); go(at); }
 $('#form').onchange=e=>show(D.find(x=>x.id===e.target.value));
 $('#first').onclick=()=>{stop();go(0);}; $('#prev').onclick=()=>{stop();go(i-1);}; $('#next').onclick=()=>{stop();go(i+1);}; $('#run').onclick=run;
+document.querySelectorAll('#view button').forEach(b=>b.onclick=()=>{ own=b.dataset.v==='own'; document.querySelectorAll('#view button').forEach(x=>x.setAttribute('aria-pressed',x===b)); board(); go(i); });
 $('#script').onclick=()=>{latin=!latin;document.body.classList.toggle('latin',latin);$('#script').textContent=latin?'देवनागरी':'IAST';menu();board();go(i);document.dispatchEvent(new Event('script'));};
 $('#theme').onclick=()=>{const r=document.documentElement,k=r.dataset.theme==='dark';r.dataset.theme=k?'light':'dark';$('#theme').textContent=k?'Dark':'Light';};
 $('#file').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const m=$('#msg');

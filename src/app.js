@@ -18,12 +18,18 @@ function menu(){
   }
   const was=f.dataset.v; f.value=d.engine?was||D[1].id:d.id; f.dataset.v=f.value;
 }
-const bulbEls={};
+const bulbEls={}; let own=false;   // own: Harkare's own layout in place of the list of tiles
+function lamp(id){
+  const x=about(id), e=el('button'); e.type='button'; e.dataset.k='lamp'; e.style.setProperty('--c',`var(--${x[1]})`);
+  e.title=`${id} ${H.iast(x[0])} (${TYPE[x[1]]})${x[2]&&': '+x[2]}`; e.setAttribute('aria-label',`${id} ${x[0]}`);
+  e.append(el('span','l slow'),el('b','',id.split('.')[2])); e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}}; return bulbEls[id]=e;
+}
 function board(){
-  const b=$('#board'); b.textContent='';
+  const b=$('#board'); b.textContent=''; b.hidden=own; $('#mbox').hidden=!own;
   for(const k in bulbEls) delete bulbEls[k];
+  if(own) return window.HM.build($('#machine'),ORDER,d,lamp,el,skt);
   for(const id of ORDER){
-    const x=about(id), e=el('button'), t=el('span','x'); e.type='button'; e.style.setProperty('--c',`var(--${x[1]})`);
+    const x=about(id), e=el('button'), t=el('span','x'); e.type='button'; e.dataset.k='bulb'; e.style.setProperty('--c',`var(--${x[1]})`);
     e.title=`${id} ${H.iast(x[0])} (${TYPE[x[1]]})${x[2]&&': '+x[2]}`;
     t.append(el('b','',id),skt(el('span'),x[0])); e.append(el('span','l slow'),t);
     e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}}; b.append(e); bulbEls[id]=e;
@@ -46,7 +52,8 @@ function go(k){
   const h=el('h3'); h.append(el('b','',s.s),skt(el('span'),info[0])); r.append(h,el('p','',s.g||''),info[2]?el('p','en',`${TYPE[info[1]]}: ${info[2]}`):'');
   if(Array.isArray(s.k)){const k=el('p','en'); k.append(skt(el('span'),String(s.k[0])),` in Harkare’s Pratyayakośa: p. ${s.k[1]}`); r.append(k);}
   const state=H.bulbs(ORDER,d,i);
-  for(const id of ORDER){ const e=bulbEls[id]; e.className='bulb slow '+state[id]; e.disabled=H.jump(d,id,i)<0; }
+  for(const id of ORDER){ const e=bulbEls[id]; e.className=e.dataset.k+' slow '+state[id]; e.disabled=H.jump(d,id,i)<0; }
+  if(own) window.HM.light($('#machine'),s.s);
   $('#count').textContent=`step ${i+1} / ${d.steps.length}`;
   $('#first').disabled=$('#prev').disabled=i===0; $('#next').disabled=i===d.steps.length-1;
   $('#src').textContent=d.engine?d.source:[d.group==='Harkare'?'Harkare, '+d.source:d.source,d.meaning].filter(Boolean).join(': ');
@@ -60,6 +67,7 @@ function run(){ if(timer) return stop(); if(i===d.steps.length-1) go(0); $('#run
 function show(x,at=0){ stop(); d=x; ORDER=x.extra?[...new Set([...BASE,...x.steps.map(s=>s.s).filter(s=>/^\d\.\d\.\d+$/.test(s))])].sort(H.cmp):BASE; $('#ukey').hidden=!x.extra; board(); go(at); }
 $('#form').onchange=e=>show(D.find(x=>x.id===e.target.value));
 $('#first').onclick=()=>{stop();go(0);}; $('#prev').onclick=()=>{stop();go(i-1);}; $('#next').onclick=()=>{stop();go(i+1);}; $('#run').onclick=run;
+document.querySelectorAll('#view button').forEach(b=>b.onclick=()=>{ own=b.dataset.v==='own'; document.querySelectorAll('#view button').forEach(x=>x.setAttribute('aria-pressed',x===b)); board(); go(i); });
 $('#script').onclick=()=>{latin=!latin;document.body.classList.toggle('latin',latin);$('#script').textContent=latin?'देवनागरी':'IAST';menu();board();go(i);document.dispatchEvent(new Event('script'));};
 $('#theme').onclick=()=>{const r=document.documentElement,k=r.dataset.theme==='dark';r.dataset.theme=k?'light':'dark';$('#theme').textContent=k?'Dark':'Light';};
 $('#file').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const m=$('#msg');

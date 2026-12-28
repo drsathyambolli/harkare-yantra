@@ -34,3 +34,8 @@ t('Any word: the usual analysis comes first and its steps can be shown',()=>{ fo
 t('Any word: the parts of gacchanti have their roles',()=>{ const x=P.find('गच्छन्ति')[0].cells[0].x, d=W.steps(P.derive(x)[0]), roles=d.steps.map(s=>s.slots.map(x=>x.role).join()); assert(roles.includes('prakrti,pratyaya')&&roles.includes('prakrti,vikarana,pratyaya'),roles.join(' ')); });
 t('no part of any other engine is inside',()=>assert(!/vidyut-|ambuda|WebAssembly/i.test(rd('index.html').replace(/base64,[\w+/=]+/g,'')+rd('README.md'))));
 t('र् and the marker उ do not join on screen',()=>{ const s=H.parseWord('राम{prakrti} + र्{adesa}[उ]')[1]; assert.equal(H.show(s).map(p=>p.t).join(''),'र्\u200cउ'); assert.equal(H.iast('र्\u200c'),'r'); });
+
+// Harkare's own layout
+const M=require('../src/machine.js');
+t('the dial follows the kind of ending',()=>assert.deepEqual(D.map(d=>M.kind(d)),['krt','tad','tad','sup','sup','sup','sup','sup','tin']));
+t('the panels hold the eight adhyāyas once each',()=>assert.deepEqual(M.BLOCK.map(b=>b[0]).sort(),[1,2,3,4,5,6,7,8]));
