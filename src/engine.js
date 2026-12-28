@@ -16,6 +16,8 @@ function parseWord(w){
     return {role,parts};
   });
 }
+// for display only: a zero-width non-joiner keeps र् and a following marker उ from joining into one shape
+const show=slot=>slot.parts.map((p,n,a)=>({it:p.it,t:p.t+(n<a.length-1&&p.t.endsWith('्')?'\u200c':'')}));
 const key=s=>s.split('.').map(Number);
 const cmp=(a,b)=>{const x=key(a),y=key(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2];};
 // State of every bulb for derivation d at step i (0-based)
@@ -50,7 +52,7 @@ const M={'ा':'ā','ि':'i','ी':'ī','ु':'u','ू':'ū','ृ':'ṛ','ॄ':
 const C={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ṅ','च':'c','छ':'ch','ज':'j','झ':'jh','ञ':'ñ','ट':'ṭ','ठ':'ṭh','ड':'ḍ','ढ':'ḍh','ण':'ṇ','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'ś','ष':'ṣ','स':'s','ह':'h','ळ':'ḻ'};
 const X={'ँ':'m̐','ं':'ṃ','ः':'ḥ','ऽ':'’','।':'|'};
 function iast(s){
-  const ch=[...s]; let o='';
+  const ch=[...s.replace(/\u200c/g,'')]; let o='';
   for(let i=0;i<ch.length;i++){
     const c=ch[i],n=ch[i+1];
     if(C[c]){ o+=C[c]; if(n==='्') i++; else if(M[n]){o+=M[n];i++;} else o+='a'; }
@@ -58,6 +60,6 @@ function iast(s){
   }
   return o;
 }
-const api={ROLES,parseWord,cmp,bulbs,jump,check,iast};
+const api={ROLES,parseWord,show,cmp,bulbs,jump,check,iast};
 if(typeof module!=='undefined'&&module.exports) module.exports=api; else root.HY=api;
 })(typeof window!=='undefined'?window:globalThis);

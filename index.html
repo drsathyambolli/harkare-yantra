@@ -122,6 +122,7 @@ s{color:var(--faint);text-decoration-color:var(--v);text-decoration-thickness:2p
 <div class="notes" id="notes">
  <section><h2>The machine</h2>
   <p>Gunde Rao Harkare (1887–1979), a Hyderabad judge and Pāṇinian scholar, built a machine to teach the <i>Aṣṭādhyāyī</i> with coloured bulbs. This is a simulation in the spirit of his design, not a copy of the original hardware.</p>
+  <p>The machine itself was shown at the International Sanskrit Computational Linguistics Symposium in Hyderabad in 2009. Gérard Huet showed photographs of it in a <a href="https://www.youtube.com/watch?v=bxkp_fuZkks">lecture</a> at the University of Hyderabad in 2019, and called it a partial prototype, left incomplete for want of funds. In his photograph the panels are labelled for the eight adhyāyas and their pādas, beside the words <i>saṃjñā</i>, <i>prakṛti</i>, <i>pratyayāḥ</i> and <i>prakriyā</i>. The board here follows the same order. Its colours are our own.</p>
   <p>The front matter of the 2005 edition of <i>Prabhāvatīpradyumnam</i> has a photograph of Harkare with his machine, calls the scheme “Sanskrit Grammar Made Easy”, and lists these reports:</p>
   <ul><li><i>Bharat Vani</i>, Poona, 30 January 1965</li><li>Government of India News Reel No. 856, March 1965</li><li><i>Organiser</i>, Delhi, 19 May 1965</li><li><i>The Deccan Chronicle</i>, Hyderabad, 30 May 1965</li><li><i>The Hindu</i>, Madras, 29 August 1965</li><li><i>Veda Vani</i>, Banaras, vol. 19, no. 9, p. 7</li></ul></section>
  <section><h2>The nine forms</h2>
@@ -139,6 +140,7 @@ s{color:var(--faint);text-decoration-color:var(--v);text-decoration-thickness:2p
  <section><h2>References</h2>
   <p>Gunde Rao Harkare. 1983. <i>Pratyayakośa</i>. Department of Sanskrit, Osmania University, Hyderabad.</p>
   <p>Gunde Rao Harkare. 2005. <i>Prabhāvatīpradyumnam</i>. Dr G. Hariharanath, Hyderabad.</p>
+  <p>Gérard Huet. 2019. The Pāṇini Machine. Distinguished Lecture, University of Hyderabad, 7 November.</p>
   <p>Bolli Sathyam. 2025. <i>Prabhāvatī-Pradyumnam of Gunderao Harkare: A Study</i>. Ph.D. thesis, Osmania University, Hyderabad.</p></section>
  <section><h2>To cite</h2>
   <p>Bolli Sathyam. 2027. Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine. Demonstration, 9th International Sanskrit Computational Linguistics Symposium, Pune.</p>
@@ -166,6 +168,8 @@ function parseWord(w){
     return {role,parts};
   });
 }
+// for display only: a zero-width non-joiner keeps र् and a following marker उ from joining into one shape
+const show=slot=>slot.parts.map((p,n,a)=>({it:p.it,t:p.t+(n<a.length-1&&p.t.endsWith('्')?'\u200c':'')}));
 const key=s=>s.split('.').map(Number);
 const cmp=(a,b)=>{const x=key(a),y=key(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2];};
 // State of every bulb for derivation d at step i (0-based)
@@ -200,7 +204,7 @@ const M={'ा':'ā','ि':'i','ी':'ī','ु':'u','ू':'ū','ृ':'ṛ','ॄ':
 const C={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ṅ','च':'c','छ':'ch','ज':'j','झ':'jh','ञ':'ñ','ट':'ṭ','ठ':'ṭh','ड':'ḍ','ढ':'ḍh','ण':'ṇ','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'ś','ष':'ṣ','स':'s','ह':'h','ळ':'ḻ'};
 const X={'ँ':'m̐','ं':'ṃ','ः':'ḥ','ऽ':'’','।':'|'};
 function iast(s){
-  const ch=[...s]; let o='';
+  const ch=[...s.replace(/\u200c/g,'')]; let o='';
   for(let i=0;i<ch.length;i++){
     const c=ch[i],n=ch[i+1];
     if(C[c]){ o+=C[c]; if(n==='्') i++; else if(M[n]){o+=M[n];i++;} else o+='a'; }
@@ -208,7 +212,7 @@ function iast(s){
   }
   return o;
 }
-const api={ROLES,parseWord,cmp,bulbs,jump,check,iast};
+const api={ROLES,parseWord,show,cmp,bulbs,jump,check,iast};
 if(typeof module!=='undefined'&&module.exports) module.exports=api; else root.HY=api;
 })(typeof window!=='undefined'?window:globalThis);
 </script>
@@ -1455,7 +1459,7 @@ function board(){
     e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}}; b.append(e); bulbEls[id]=e;
   }
 }
-function state(s,into){ slots(s).forEach((slot,n)=>{ if(n) into.append(' + '); slot.parts.forEach(p=>into.append(skt(el(p.it?'s':'span'),p.t))); }); return into; }
+function state(s,into){ slots(s).forEach((slot,n)=>{ if(n) into.append(' + '); H.show(slot).forEach(p=>into.append(skt(el(p.it?'s':'span'),p.t))); }); return into; }
 function log(){
   const l=$('#log'); l.textContent='';
   d.steps.forEach((s,k)=>{ if(k>i) return; const li=el('li',k===i?'now':''),b=el('button'); b.type='button';
@@ -1466,7 +1470,7 @@ function go(k){
   const st=$('#strip'); st.textContent='';
   slots(s).forEach((slot,n)=>{ if(n) st.append(el('span','plus','+'));
     const e=el('div','slot'); e.style.setProperty('--c',`var(--${slot.role})`); const b=el('b');
-    slot.parts.forEach(p=>b.append(skt(el(p.it?'s':'span'),p.t)));
+    H.show(slot).forEach(p=>b.append(skt(el(p.it?'s':'span'),p.t)));
     e.append(b,el('small','',H.ROLES[slot.role]+(slot.parts.some(p=>p.it)?', it':''))); st.append(e); });
   const r=$('#rule'); r.style.setProperty('--c',`var(--${info[1]})`); r.textContent='';
   const h=el('h3'); h.append(el('b','',s.s),skt(el('span'),info[0])); r.append(h,el('p','',s.g||''),info[2]?el('p','en',`${TYPE[info[1]]}: ${info[2]}`):'');

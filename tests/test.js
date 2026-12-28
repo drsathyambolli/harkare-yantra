@@ -33,3 +33,4 @@ t('Any word: the usual analysis comes first and its steps can be shown',()=>{ fo
   d.steps.forEach(s=>{ assert(H.ROLES[s.slots[0].role]&&s.slots.every(x=>H.ROLES[x.role]&&x.parts.length),w+' '+s.s); assert(d.extra[s.s][0]&&d.extra[s.s][2],s.s); }); } });
 t('Any word: the parts of gacchanti have their roles',()=>{ const x=P.find('गच्छन्ति')[0].cells[0].x, d=W.steps(P.derive(x)[0]), roles=d.steps.map(s=>s.slots.map(x=>x.role).join()); assert(roles.includes('prakrti,pratyaya')&&roles.includes('prakrti,vikarana,pratyaya'),roles.join(' ')); });
 t('no part of any other engine is inside',()=>assert(!/vidyut-|ambuda|WebAssembly/i.test(rd('index.html').replace(/base64,[\w+/=]+/g,'')+rd('README.md'))));
+t('र् and the marker उ do not join on screen',()=>{ const s=H.parseWord('राम{prakrti} + र्{adesa}[उ]')[1]; assert.equal(H.show(s).map(p=>p.t).join(''),'र्\u200cउ'); assert.equal(H.iast('र्\u200c'),'r'); });

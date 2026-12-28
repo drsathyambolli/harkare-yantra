@@ -50,6 +50,8 @@ To update the engine, copy `prakriya-dipika.js` from its repository into `engine
 
 ## Harkare’s machine in the sources
 
+The machine was shown at the International Sanskrit Computational Linguistics Symposium in Hyderabad in 2009. Gérard Huet showed photographs of it in his [Distinguished Lecture](https://www.youtube.com/watch?v=bxkp_fuZkks) at the University of Hyderabad on 7 November 2019, and called it a partial prototype, left incomplete for want of funds. In his photograph the panels are labelled for the eight adhyāyas and their pādas, beside the words *saṃjñā*, *prakṛti*, *pratyayāḥ* and *prakriyā*. The board in this app follows the same order; its colours are our own.
+
 The front matter of *Prabhāvatīpradyumnam* (2nd ed., Hyderabad, 2005) has a photograph of Harkare with his machine, calls the scheme “Sanskrit Grammar Made Easy”, and lists these reports:
 
 - *Bharat Vani* (Sanskrit), Poona, 30 January 1965

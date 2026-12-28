@@ -29,7 +29,7 @@ function board(){
     e.onclick=()=>{const k=H.jump(d,id,i); if(k>=0){stop();go(k);}}; b.append(e); bulbEls[id]=e;
   }
 }
-function state(s,into){ slots(s).forEach((slot,n)=>{ if(n) into.append(' + '); slot.parts.forEach(p=>into.append(skt(el(p.it?'s':'span'),p.t))); }); return into; }
+function state(s,into){ slots(s).forEach((slot,n)=>{ if(n) into.append(' + '); H.show(slot).forEach(p=>into.append(skt(el(p.it?'s':'span'),p.t))); }); return into; }
 function log(){
   const l=$('#log'); l.textContent='';
   d.steps.forEach((s,k)=>{ if(k>i) return; const li=el('li',k===i?'now':''),b=el('button'); b.type='button';
@@ -40,7 +40,7 @@ function go(k){
   const st=$('#strip'); st.textContent='';
   slots(s).forEach((slot,n)=>{ if(n) st.append(el('span','plus','+'));
     const e=el('div','slot'); e.style.setProperty('--c',`var(--${slot.role})`); const b=el('b');
-    slot.parts.forEach(p=>b.append(skt(el(p.it?'s':'span'),p.t)));
+    H.show(slot).forEach(p=>b.append(skt(el(p.it?'s':'span'),p.t)));
     e.append(b,el('small','',H.ROLES[slot.role]+(slot.parts.some(p=>p.it)?', it':''))); st.append(e); });
   const r=$('#rule'); r.style.setProperty('--c',`var(--${info[1]})`); r.textContent='';
   const h=el('h3'); h.append(el('b','',s.s),skt(el('span'),info[0])); r.append(h,el('p','',s.g||''),info[2]?el('p','en',`${TYPE[info[1]]}: ${info[2]}`):'');
