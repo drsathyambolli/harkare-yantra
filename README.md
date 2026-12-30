@@ -96,10 +96,6 @@ python3 build.py      # joins src/ and data/ into index.html
 node tests/test.js    # checks the data, the counts and the engine
 ```
 
-## Cite
-
-Bolli Sathyam. 2027. Harkare-Yantra: A Digital Reconstruction of Gunde Rao Harkare’s Sanskrit Grammar Machine. Demonstration, 9th International Sanskrit Computational Linguistics Symposium (ISCLS 2027), Deccan College, Pune.
-
 ## Licence
 
-Code and data: MIT, © 2026 Dr. Bolli Sathyam. The embedded fonts, Noto Sans and Noto Sans Devanagari, are under the SIL Open Font License 1.1 (`src/fonts/`).
+Code and data: MIT, © 2026 Bolli Sathyam. The embedded fonts, Noto Sans and Noto Sans Devanagari, are under the SIL Open Font License 1.1 (`src/fonts/`).

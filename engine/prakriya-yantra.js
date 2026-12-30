@@ -1,4 +1,4 @@
-// Prakriya-Yantra, (c) 2026 Dr. Bolli Sathyam, MIT licence. Joined by build.py from engine/.
+// Prakriya-Yantra, (c) 2026 Bolli Sathyam, MIT licence. Joined by build.py from engine/.
 // Scripts. Inside, the engine writes Sanskrit in SLP1: one letter for one sound.
 (function(root){
 const V='aAiIuUfFxXeEoO', IND='अआइईउऊऋॠऌॡएऐओऔ', SGN=['','ा','ि','ी','ु','ू','ृ','ॄ','ॢ','ॣ','े','ै','ो','ौ'], IV=['a','ā','i','ī','u','ū','ṛ','ṝ','ḷ','ḹ','e','ai','o','au'];
