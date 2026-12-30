@@ -1,4 +1,4 @@
-// "Any word": asks Prakriyā-Dīpikā, the engine by the same author, and hands its derivations to the machine.
+// "Any word": asks Prakriyā-Yantra, the engine by the same author, and hands its derivations to the machine.
 (function(){
 const $=s=>document.querySelector(s), W=window.HW, P=window.PD, H=window.HY, {el,skt,show}=window.HA, ROOTS=P.roots(), S=JSON.parse($('#sutras').textContent);
 let word='', got=[], limit=2, last=null, ready=null, turn=0;
@@ -12,7 +12,7 @@ function list(){ const f=$('#found'); f.textContent='';
   const m=$('#more'); m.hidden=got.length<=limit; m.textContent=`Show ${got.length-limit} less likely`; }
 $('#more').onclick=()=>{ limit=1e3; list(); };
 const jump=()=>{ if(innerWidth<=1020) $('#play').scrollIntoView({block:'start'}); };
-const label=x=>[P.base(x).map(b=>Array.isArray(b)?H.iast(b[0]):b).join(''),P.what(x),P.cell(x)].filter(Boolean).join(', ')+'. Derived by Prakriyā-Dīpikā, not by hand.';
+const label=x=>[P.base(x).map(b=>Array.isArray(b)?H.iast(b[0]):b).join(''),P.what(x),P.cell(x)].filter(Boolean).join(', ')+'. Derived by Prakriyā-Yantra, not by hand.';
 function derive(x){ const all=P.derive(x,word), d=W.steps(all[0]), extra={}; for(const k in d.extra) if(!S[k]) extra[k]=d.extra[k];
   last=x; show({id:'any',engine:true,form:all[0].form,source:label(x),steps:d.steps,extra}); if(got.length) list(); return all.map(y=>y.form); }
 const fail=e=>say(String(e&&e.message||e));

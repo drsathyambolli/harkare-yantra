@@ -1,4 +1,4 @@
-// Turns a derivation of Prakriyā-Dīpikā into the steps that the machine shows. No DOM.
+// Turns a derivation of Prakriyā-Yantra into the steps that the machine shows. No DOM.
 (function(root){
 const TYPES={'saṃjñā':'s','adhikāra':'a','paribhāṣā':'a','vidhi':'v','niṣedha':'n','atideśa':'u'};
 const text=s=>s.parts.map(p=>p.t).join('');

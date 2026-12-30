@@ -40,14 +40,14 @@ Where a suffix is introduced, the app gives its page in Harkare’s *Pratyayako�
 
 ## Any word
 
-Under **Any word**, the app derives other Sanskrit words. Type a finished word and choose one of the possible analyses, or build a form from a stem or root. These derivations are **not hand-made**: they come from [Prakriyā-Dīpikā](https://github.com/drsathyambolli/prakriya-dipika), a Pāṇinian engine by the same author, kept here as one file, `engine/prakriya-dipika.js`. It runs inside the page, so this also works offline.
+Under **Any word**, the app derives other Sanskrit words. Type a finished word and choose one of the possible analyses, or build a form from a stem or root. These derivations are **not hand-made**: they come from [Prakriyā-Yantra](https://github.com/drsathyambolli/prakriya-dipika), a Pāṇinian engine by the same author, kept here as one file, `engine/prakriya-yantra.js`. It runs inside the page, so this also works offline.
 
-- It knows 266 roots and most of their causatives in all the lakāras of classical Sanskrit (not the Vedic leṭ), with one upasarga; eleven kṛt suffixes and lyap; and the common nouns, numerals and pronouns.
-- It does not make compounds or taddhita suffixes, or the present of some roots.
+- It knows 279 roots and most of their causatives in all the lakāras of classical Sanskrit (not the Vedic leṭ), with one upasarga; eleven kṛt suffixes and lyap; and the common nouns, numerals and pronouns.
+- It does not make compounds or taddhita suffixes.
 - It lists what grammar allows, not what the word means in a sentence. Type one word at a time, without sandhi with its neighbours.
 - The order of the rules may differ from the nine hand-made forms. No scholar has checked these derivations. Check a result before citing it.
 
-To update the engine, copy `prakriya-dipika.js` from its repository into `engine/` and run `python3 build.py`.
+To update the engine, copy `prakriya-yantra.js` from its repository into `engine/` and run `python3 build.py`.
 
 ## Harkare’s machine in the sources
 

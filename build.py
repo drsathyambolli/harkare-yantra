@@ -12,7 +12,7 @@ for w in (400, 700):
     more = f"font-weight:{w}"
     fonts += [face("Noto UI", f"noto-sans-latin-{w}-normal.woff2", LATIN, more), face("Noto UI", f"noto-sans-latin-ext-{w}-normal.woff2", EXT, more),
               face("Noto Skt", f"noto-sans-devanagari-devanagari-{w}-normal.woff2", "U+900-97F,U+1CD0-1CFF,U+200C-200D,U+25CC,U+A8E0-A8FF", more)]
-engine = rd("engine/prakriya-dipika.js")
+engine = rd("engine/prakriya-yantra.js")
 roots = len(re.search(r"TABLE=`(.*?)`", engine, re.S).group(1).split("|"))
 html = rd("src/template.html")
 for k, v in {
