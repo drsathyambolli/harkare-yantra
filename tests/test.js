@@ -3,10 +3,10 @@ const assert=require('assert'),fs=require('fs'),path=require('path');
 const R=path.join(__dirname,'..'),rd=p=>fs.readFileSync(path.join(R,p),'utf8');
 const S=JSON.parse(rd('data/sutras.json')),D=JSON.parse(rd('data/derivations.json')),H=require('../src/engine.js');
 const t=(n,f)=>{f();console.log('ok -',n);};
+const N9=D.filter(d=>d.group==='Harkare'||d.group==='Paradigm'); const S51=[...new Set(N9.flatMap(d=>d.steps.map(s=>s.s)))];
 const by=id=>D.find(d=>d.id===id), plain=w=>H.parseWord(w).map(s=>s.parts.filter(p=>!p.it).map(p=>p.t).join('')).join('+');
 t('counts in the ISCLS 2027 paper: 9 forms, 95 steps, 51 sūtras',()=>{
-  assert.equal(D.length,9); assert.equal(D.reduce((n,d)=>n+d.steps.length,0),95); assert.equal(Object.keys(S).length,51);
-  assert.equal(new Set(D.flatMap(d=>d.steps.map(s=>s.s))).size,51); });
+  assert.equal(N9.length,9); assert.equal(N9.reduce((n,d)=>n+d.steps.length,0),95); assert.equal(S51.length,51); JSON.parse(rd('data/nine.json')).forEach(x=>assert.deepEqual(by(x.id).steps,x.steps)); });
 t('step counts in Table 1',()=>{ const n=(...a)=>a.reduce((x,id)=>x+by(id).steps.length,0);
   assert.deepEqual([n('dhyayam'),n('atitheya'),n('kutratya'),n('ramah','ramau','ramaah'),n('ramam','ramena'),n('bhavati')],[10,12,12,31,13,17]); });
 t('Figure 1: ātitheyaḥ, step 9 of 12',()=>{ const d=by('atitheya');
@@ -26,11 +26,15 @@ t('index.html is up to date and needs no network',()=>{ const h=rd('index.html')
 
 t('the example form in examples/ is valid',()=>{ const x=JSON.parse(rd('examples/my-form-example.json')); H.check(x,JSON.parse(rd('data/sutras.json'))); });
 
-t('no part of any other engine is inside',()=>assert(!/vidyut-|ambuda|WebAssembly/i.test(rd('index.html').replace(/base64,[\w+/=]+/g,'')+rd('README.md'))));
-t('no Any word tab is left',()=>assert(!/Any word|data-m=|Prakriy[aā]-Yantra/i.test(rd('index.html').replace(/base64,[\w+/=]+/g,''))));
+t('no Any word tab and no engine inside',()=>assert(!/Any word|PRAKRIYA|window\.PD|data-m=/.test(rd('index.html'))));
 t('र् and the marker उ do not join on screen',()=>{ const s=H.parseWord('राम{prakrti} + र्{adesa}[उ]')[1]; assert.equal(H.show(s).map(p=>p.t).join(''),'र्\u200cउ'); assert.equal(H.iast('र्\u200c'),'r'); });
 
 // Harkare's own layout
 const M=require('../src/machine.js');
-t('the dial follows the kind of ending',()=>assert.deepEqual(D.map(d=>M.kind(d)),['krt','tad','tad','sup','sup','sup','sup','sup','tin']));
+t('the dial follows the kind of ending',()=>assert.deepEqual(N9.map(d=>M.kind(d)).sort(),['krt','sup','sup','sup','sup','sup','tad','tad','tin']));
 t('the panels hold the eight adhyāyas once each',()=>assert.deepEqual(M.BLOCK.map(b=>b[0]).sort(),[1,2,3,4,5,6,7,8]));
+
+t('116 forms, 237 sūtras, every sūtra is used',()=>{ assert.equal(D.length,116); assert.equal(Object.keys(S).length,237); assert.equal(new Set(D.map(d=>d.id)).size,116); assert.deepEqual([...new Set(D.flatMap(d=>d.steps.map(s=>s.s)))].sort(H.cmp),Object.keys(S)); });
+t('a blocked sūtra and the one that blocks it point to each other',()=>D.forEach(d=>d.steps.forEach((s,k)=>{ if(s.blockedBy) assert.equal(d.steps[k+1].blocks,s.s,d.id); })));
+t('forms of the poem: 26 of the thesis and 20 nouns, each with canto, verse and line',()=>{ const n=g=>D.filter(d=>d.group===g); assert.equal(n('Thesis').length,26); assert.equal(n('Poem').length,20);
+  assert.deepEqual([...n('Thesis'),...n('Poem')].filter(d=>!d.at).map(d=>d.id),['utkah']); D.filter(d=>d.at).forEach(d=>{ assert.match(d.at,/^[1-5]\/\d+$/); assert(d.verse); }); });

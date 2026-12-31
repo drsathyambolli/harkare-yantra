@@ -16,6 +16,7 @@ html = rd("src/template.html")
 for k, v in {
     "__CSS__": rd("src/style.css").replace("__FONTS__", "\n".join(fonts)),
     "__SUTRAS__": js("data/sutras.json"), "__DERIVATIONS__": js("data/derivations.json"),
+    "__N__": str(len(json.loads(rd("data/derivations.json"))) - 9), "__S__": str(len(json.loads(rd("data/sutras.json")))),
     "__ENGINE__": rd("src/engine.js"),
     "__MACHINE__": rd("src/machine.js"), "__APP__": rd("src/app.js")}.items():
     html = html.replace(k, v)

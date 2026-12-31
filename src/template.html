@@ -19,6 +19,7 @@
 <main>
  <section class="p" aria-labelledby="h-p">
   <h2 id="h-p">Prakriyā (derivation)</h2>
+  <div id="secs" role="group" aria-label="Topic"></div>
   <div id="play">
    <select id="form" aria-label="Form to derive"></select>
    <div class="ctl"><button id="first" type="button" aria-label="First step">⏮&#xFE0E;</button><button id="prev" type="button" aria-label="Previous step">◀&#xFE0E;</button><button id="next" type="button" aria-label="Next step">▶&#xFE0E;</button><button id="run" type="button">Run</button><span id="count"></span></div>
@@ -30,7 +31,7 @@
   <ol id="log" aria-label="Steps so far"></ol>
  </section>
  <section class="p" aria-labelledby="h-b">
-  <div class="bh"><h2 id="h-b">Sūtra board</h2><p id="view"><button type="button" data-v="list" aria-pressed="true">Sūtra list</button><button type="button" data-v="own" aria-pressed="false">Harkare’s layout</button></p></div>
+  <div class="bh"><h2 id="h-b">Sūtra board</h2><p id="view"><button type="button" data-v="word" aria-pressed="true">This word</button><button type="button" data-v="list" aria-pressed="false">Sūtra list</button><button type="button" data-v="own" aria-pressed="false">Harkare’s layout</button></p></div>
   <div id="board"></div>
   <div id="mbox" hidden tabindex="0" role="group" aria-label="Harkare’s layout"><div id="machine"></div></div>
   <ul class="legend">
@@ -47,8 +48,14 @@
   <ul><li><i>Bharat Vani</i>, Poona, 30 January 1965</li><li>Government of India News Reel No. 856, March 1965</li><li><i>Organiser</i>, Delhi, 19 May 1965</li><li><i>The Deccan Chronicle</i>, Hyderabad, 30 May 1965</li><li><i>The Hindu</i>, Madras, 29 August 1965</li><li><i>Veda Vani</i>, Banaras, vol. 19, no. 9, p. 7</li></ul></section>
  <section><h2>The nine forms</h2>
   <p>Three of the nine forms come from Harkare’s Sanskrit poem <i>Prabhāvatī-Pradyumnam</i>; the other six are paradigm forms of <i>rāma</i> and <i>bhū</i>. All nine are encoded by hand. Where a suffix is introduced, its page in Harkare’s <i>Pratyayakośa</i> is given.</p></section>
+ <section><h2>The added forms</h2>
+  <p>This is a teaching tool, not the whole <i>Aṣṭādhyāyī</i>. Beside the nine forms of the ISCLS 2027 paper it has __N__ more.</p>
+  <p><b>From the poem.</b> 26 of them are the kṛdantas, taddhitas and compounds of <i>Prabhāvatī-Pradyumnam</i> explained in Chapter 5.3 of Bolli Sathyam’s thesis. 20 more are nouns of the three genders found in the poem. The number, such as 1/31, is canto and verse, and the line is quoted from the digital edition. The poem may use the word in another case or inside a compound. उत्कः is in the thesis without a verse number.</p>
+  <p><b>Other examples.</b> 61 are forms that students meet first: sandhi, nouns, the kāraka cases, verbs, kṛdantas, taddhitas and compounds.</p>
+  <p>The sūtras of the thesis forms follow the thesis. Small steps that it leaves out have been added. Traditions differ in places on the order of the steps.</p></section>
  <section><h2>Using the machine</h2>
-  <p>Step with ◀&#xFE0E; ▶&#xFE0E; or the arrow keys, or press Run or the space bar. Press a lit bulb to go to the step where that sūtra fires.</p></section>
+  <p>Step with ◀&#xFE0E; ▶&#xFE0E; or the arrow keys, or press Run or the space bar. Press a lit bulb to go to the step where that sūtra fires.</p>
+  <p>Choose a topic, then a word. <b>This word</b> shows only the bulbs that the word needs. <b>Sūtra list</b> shows every bulb: 51 under Nine forms, __S__ under the other topics.</p></section>
  <section><h2>Adding a form</h2>
   <p>Load a derivation file (JSON). It stays on this device and is gone when the page is closed. The format is described in the <a href="https://github.com/drsathyambolli/harkare-yantra#add-a-form">README</a>.</p>
   <p><label>Derivation file <input id="file" type="file" accept=".json,application/json"></label></p><p id="msg" role="alert"></p></section>
@@ -58,7 +65,7 @@
   <p>Gérard Huet. 2019. The Pāṇini Machine. Distinguished Lecture, University of Hyderabad, 7 November.</p>
   <p>Bolli Sathyam. 2025. <i>Prabhāvatī-Pradyumnam of Gunderao Harkare: A Study</i>. Ph.D. thesis, Osmania University, Hyderabad.</p></section>
  <section><h2>About</h2>
-  <p>Version 1.6, December 2026. Open source, MIT licence. Companion: <a href="https://drsathyambolli.github.io/pingala-shodhana/">Piṅgala-Śodhana</a>, for Sanskrit metre.</p></section>
+  <p>Version 1.7, December 2026. Open source, MIT licence. Companion: <a href="https://drsathyambolli.github.io/pingala-shodhana/">Piṅgala-Śodhana</a>, for Sanskrit metre.</p></section>
 </div>
 </div>
 <script type="application/json" id="sutras">__SUTRAS__</script>

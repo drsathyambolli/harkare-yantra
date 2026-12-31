@@ -37,6 +37,22 @@ These nine derivations are encoded by hand. The sūtra sequences of Harkare’s 
 
 Where a suffix is introduced, the app gives its page in Harkare’s *Pratyayakośa* (Hyderabad, 1983). Only page numbers are given: the text of the dictionary is still in copyright and is not included.
 
+## More forms (version 1.7)
+
+Beside the nine forms of the paper there are 107 more, 116 in all, with 1084 steps and 237 sūtras, under nine topics: sandhi, masculine, feminine and neuter nouns, kāraka cases, verbs, kṛdantas, taddhitas and compounds.
+
+| Forms | Where from | File |
+|---|---|---|
+| 26 | The kṛdantas (11), taddhitas (8) and compounds (7) of *Prabhāvatī-Pradyumnam* explained in Chapter 5.3 of the thesis, with canto and verse. ध्यायं ध्यायम्, आतिथेयः and कुत्रत्यः, already among the nine, complete the list | `thesis_forms.py` |
+| 20 | Nouns of the three genders found in the poem, with canto and verse | `thesis_forms.py` |
+| 61 | Forms that students meet first | `add_forms.py` |
+
+The lines quoted from the poem are in `data/poem.json`. They come from the [digital edition](https://github.com/drsathyambolli/prabhavati-pradyumnam). उत्कः is in the thesis without a verse number and was not found in the edition.
+
+One sūtra differs from the thesis: in कणेहत्य the n of *han* is dropped by 6.4.38 *vā lyapi*, not 6.4.37, because *lyap* does not begin with a *jhal* consonant.
+
+After a change, run `add_forms.py` and then `build.py`. **This word**, above the board, shows only the bulbs that the word needs. It is a teaching tool and does not cover the whole Aṣṭādhyāyī.
+
 ## Harkare’s machine in the sources
 
 The machine was shown at the International Sanskrit Computational Linguistics Symposium in Hyderabad in 2009. Gérard Huet showed photographs of it in his [Distinguished Lecture](https://www.youtube.com/watch?v=bxkp_fuZkks) at the University of Hyderabad on 7 November 2019, and called it a partial prototype, left incomplete for want of funds. In his photograph the panels are labelled for the eight adhyāyas and their pādas, beside the words *saṃjñā*, *prakṛti*, *pratyayāḥ* and *prakriyā*. The board in this app follows the same order; its colours are our own.
@@ -54,7 +70,7 @@ The front matter of *Prabhāvatīpradyumnam* (2nd ed., Hyderabad, 2005) has a ph
 
 ## Add a form
 
-Load a JSON file under **Notes → Adding a form**, or add it to `data/derivations.json`. Example:
+Load a JSON file under **Notes → Adding a form**, or add it to `thesis_forms.py` or `add_forms.py`. Example:
 
 ```json
 {
@@ -80,6 +96,7 @@ Load a JSON file under **Notes → Adding a form**, or add it to `data/derivatio
 ## Develop
 
 ```bash
+python3 add_forms.py  # writes data/ from the form files
 python3 build.py      # joins src/ and data/ into index.html
 node tests/test.js    # checks the data, the counts and the engine
 ```

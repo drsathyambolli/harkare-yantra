@@ -7,7 +7,7 @@ const DIAL=[['sup','सुप्'],['tin','तिङ्'],['krt','कृत्']
 // [adhyāya, grid row of its name, first pāda column]
 const BLOCK=[[6,1,2],[7,1,6],[8,1,10],[3,4,2],[4,4,6],[5,4,10],[2,7,6],[1,9,6]];
 // The kind of ending a derivation is about, for the dial
-function kind(d){ const has=r=>d.steps.some(s=>r.test(s.s)); return has(/^(4\.[234]|5\.)/)?'tad':has(/^3\.4\.(77|78)$/)?'tin':has(/^3\.(1\.(9[1-9]|1\d\d)|[23]\.\d+|4\.([1-6]?\d|7[0-6]))$/)?'krt':'sup'; }
+function kind(d){ if(d.sec==='sandhi'||d.sec==='sam') return ''; const has=r=>d.steps.some(s=>r.test(s.s)); return has(/^(4\.[234]|5\.)/)?'tad':has(/^3\.4\.(77|78)$/)?'tin':has(/^3\.(1\.(9[1-9]|1\d\d)|[23]\.\d+|4\.([1-6]?\d|7[0-6]))$/)?'krt':'sup'; }
 // make(id) gives the lamp for one sūtra; el and skt are the page's own helpers
 function build(box,ids,d,make,el,skt){
   box.textContent='';
