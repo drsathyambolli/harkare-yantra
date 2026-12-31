@@ -26,13 +26,8 @@ t('index.html is up to date and needs no network',()=>{ const h=rd('index.html')
 
 t('the example form in examples/ is valid',()=>{ const x=JSON.parse(rd('examples/my-form-example.json')); H.check(x,JSON.parse(rd('data/sutras.json'))); });
 
-// Any word
-const vm=require('vm'),W=require('../src/words.js'),box={}; box.self=box; vm.createContext(box); vm.runInContext(rd('engine/prakriya-yantra.js'),box); const P=box.PD;
-t('Any word: the usual analysis comes first and its steps can be shown',()=>{ for(const [w,b] of Object.entries({'रामेण':'राम','गच्छन्ति':'√गम्','ददाति':'√दा','अयम्':'इदम्','सख्युः':'सखि','श्रियै':'श्री','पन्थाः':'पथिन्','राज्ञः':'राजन्','कृत्वा':'√कृ + ktvā','आगच्छन्ति':'आ + √गम्','युनक्ति':'√युज्','अभविष्यत्':'√भू','बभूव':'√भू','हन्ति':'√हन्','जुहोति':'√हु','आह':'√ब्रू','उवाच':'√वच्','अकार्षीत्':'√कृ','मम':'अस्मद्'})){
-  const g=P.find(w)[0]; assert.equal(g.base.flat().join(''),b,w); const r=P.derive(g.cells[0].x,P.stem(w))[0], d=W.steps(r); assert.equal(d.steps.at(-1).slots[0].role,'rupa');
-  d.steps.forEach(s=>{ assert(H.ROLES[s.slots[0].role]&&s.slots.every(x=>H.ROLES[x.role]&&x.parts.length),w+' '+s.s); assert(d.extra[s.s][0]&&d.extra[s.s][2],s.s); }); } });
-t('Any word: the parts of gacchanti have their roles',()=>{ const x=P.find('गच्छन्ति')[0].cells[0].x, d=W.steps(P.derive(x)[0]), roles=d.steps.map(s=>s.slots.map(x=>x.role).join()); assert(roles.includes('prakrti,pratyaya')&&roles.includes('prakrti,vikarana,pratyaya'),roles.join(' ')); });
 t('no part of any other engine is inside',()=>assert(!/vidyut-|ambuda|WebAssembly/i.test(rd('index.html').replace(/base64,[\w+/=]+/g,'')+rd('README.md'))));
+t('no Any word tab is left',()=>assert(!/Any word|data-m=|Prakriy[aā]-Yantra/i.test(rd('index.html').replace(/base64,[\w+/=]+/g,''))));
 t('र् and the marker उ do not join on screen',()=>{ const s=H.parseWord('राम{prakrti} + र्{adesa}[उ]')[1]; assert.equal(H.show(s).map(p=>p.t).join(''),'र्\u200cउ'); assert.equal(H.iast('र्\u200c'),'r'); });
 
 // Harkare's own layout
