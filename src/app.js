@@ -83,5 +83,38 @@ $('#file').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const m
   }catch(err){ m.textContent='Not loaded. '+err.message; } e.target.value=''; };
 document.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select,input,summary')) return;
   if(e.key==='ArrowRight'){stop();go(i+1);} else if(e.key==='ArrowLeft'){stop();go(i-1);} else if(e.key==='Home'){e.preventDefault();stop();go(0);} else if(e.key===' '&&!e.target.matches('button')){e.preventDefault();run();} });
+// Learning and practice: questions are generated only from the derivations encoded in this project.
+const study=$('#study-form'), question=$('#practice-question'), options=$('#practice-options'), feedback=$('#practice-feedback');
+let activeQuestion=null, correct=0, answered=0;
+try { const p=JSON.parse(localStorage.getItem('hy-practice-v1')||'{}'); correct=Number.isInteger(p.correct)?p.correct:0; answered=Number.isInteger(p.answered)?p.answered:0; } catch(_){}
+function score(){ $('#practice-score').textContent=`${correct} / ${answered}`; }
+function studyMenu(){
+  study.textContent='';
+  D.filter(x=>x.steps.length>1).forEach(x=>{const o=el('option','',`${x.form} — ${x.source||x.id}`);o.value=x.id;study.append(o);});
+}
+$('#study-open').onclick=()=>{const x=D.find(y=>y.id===study.value);if(!x)return;sec=x.sec||'nine';if(!D.some(y=>inSec(y,sec)))sec='nine';tabs();menu();const f=$('#form');f.value=x.id;show(x,0);$('#h-p').scrollIntoView({behavior:'smooth',block:'start'});};
+function newQuestion(){
+  const pool=D.filter(x=>x.steps.length>1);
+  const x=pool[Math.floor(Math.random()*pool.length)], step=Math.floor(Math.random()*x.steps.length), answer=x.steps[step].s;
+  const candidates=[...new Set(x.steps.map(s=>s.s).filter(s=>s!==answer))];
+  const others=ALL.filter(s=>s!==answer&&!candidates.includes(s));
+  while(candidates.length<3&&others.length){const n=Math.floor(Math.random()*others.length);candidates.push(others.splice(n,1)[0]);}
+  const choices=[answer,...candidates.slice(0,3)].sort(()=>Math.random()-.5);
+  activeQuestion={x,step,answer,locked:false};
+  question.textContent=`In the derivation of ${x.form}, which sūtra is recorded at step ${step+1}?`;
+  options.textContent=''; feedback.textContent='';
+  choices.forEach(id=>{const b=el('button','practice-choice',id);b.type='button';b.onclick=()=>answerQuestion(id,b);options.append(b);});
+}
+function answerQuestion(id,button){
+  if(!activeQuestion||activeQuestion.locked)return;
+  activeQuestion.locked=true; answered++;
+  const ok=id===activeQuestion.answer;if(ok)correct++;
+  [...options.children].forEach(b=>{b.disabled=true;if(b.textContent===activeQuestion.answer)b.classList.add('correct');else if(b===button&&!ok)b.classList.add('incorrect');});
+  const step=activeQuestion.x.steps[activeQuestion.step], rule=S[step.s];
+  feedback.textContent=`${ok?'Correct.':'Not quite. The recorded sūtra is '+activeQuestion.answer+'.'} ${rule[0]} — ${step.g||'No explanatory note is recorded for this step.'}`;
+  score();try{localStorage.setItem('hy-practice-v1',JSON.stringify({correct,answered}));}catch(_){}
+}
+$('#practice-new').onclick=newQuestion;
+studyMenu();score();newQuestion();
 tabs(); menu(); show(d);
 })();
